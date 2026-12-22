@@ -8,7 +8,7 @@ A single-screen interactive presentation dashboard inspired by [avgpresentation.
 - **Left Panel — `360CC Mandram & Impact` (Cyan)**:
   - 6 clickable pillars (*Restoration & Heritage, Education & Skills, City Farming, Medical & Healthcare, Unity Beyond Bias, Members By-Laws*)
   - Embedded 16:9 podcast video: *Voices of Vision 05 — Good Human Index* (`lObNDcBhk3E`)
-  - 3 interactive impact photo cards + verified KPI strip (`50K+ Lives`, `200+ Heritage`, `300+ City Farms`, `10+ Yrs`) + Strategic Partners (*WBC, AVG Graphics, Minnal Parithi*)
+  - 3 interactive **Events Conducted by 360LL** photo cards (*WBC Inauguration, Green Globe Event 01, Limitless Luminaries Showcase*) + verified KPI strip (`50K+ Lives`, `200+ Heritage`, `300+ City Farms`, `10+ Yrs`) + Strategic Partners (*WBC, AVG Graphics, Minnal Parithi*)
 - **Right Panel — `Voices of Vision & Media` (Orange)**:
   - 6 clickable publishing topics (*Digital E-Books, Video Podcasts, Limitless Luminaries, Minnal Parithi Media, Feathers Anthology, Strategic Partners*)
   - Embedded 16:9 podcast video: *Voice of Vision 05 — Rizwan Adatia (COGEF Group & Vision Exports)* (`3zR7GXLtcik`)

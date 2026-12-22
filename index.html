@@ -125,11 +125,11 @@
       border: 0;
     }
 
-    /* Landscape 4:3 Impact Photo Card (Left Panel) */
+    /* Landscape 16:10 Event Photo Card (Left Panel) */
     .impact-image-card {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 10;
       border-radius: 6px;
       overflow: hidden;
       background: #12151b;
@@ -141,6 +141,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: top center;
       display: block;
       transition: transform 0.25s ease;
     }
@@ -345,17 +346,27 @@
         </div>
       </div>
 
-      <!-- 3. IMPACT SHOWCASE PHOTOS (4:3) + METRICS & STRATEGIC PARTNERS -->
+      <!-- 3. EVENTS CONDUCTED BY 360LL (16:10) + METRICS & STRATEGIC PARTNERS -->
       <div class="bg-black/40 border border-white/10 rounded-lg p-1.5 flex flex-col gap-1.5 shrink-0">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[9px] font-mono uppercase tracking-wider text-ll-cyan font-bold flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-ll-cyan"></span>
+            Events Conducted by 360LL
+          </span>
+          <a href="https://www.youtube.com/@360-CC" target="_blank" rel="noopener noreferrer" class="text-[8.5px] font-mono text-slate-400 hover:text-ll-cyan transition-colors">View Channel &nearr;</a>
+        </div>
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" class="impact-image-card border border-white/20 p-0" onclick="openShowcaseModal(0)" title="Restoration &amp; Heritage — Click to expand">
-            <img src="assets/restoration.jpg" alt="Restoration and Heritage Preservation" loading="lazy">
+          <button type="button" class="impact-image-card border border-white/20 p-0 group" onclick="openShowcaseModal(0)" title="WBC Inauguration — Click to expand">
+            <img src="assets/event-wbc-inauguration.jpg" alt="WBC Inauguration Event" loading="lazy">
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-1.5 pb-1 pt-3 text-[8.5px] font-mono font-bold text-white text-left leading-tight truncate">WBC Inauguration</span>
           </button>
-          <button type="button" class="impact-image-card border border-white/20 p-0" onclick="openShowcaseModal(1)" title="Education &amp; Skills — Click to expand">
-            <img src="assets/education.jpg" alt="Education and Youth Learning" loading="lazy">
+          <button type="button" class="impact-image-card border border-white/20 p-0 group" onclick="openShowcaseModal(1)" title="Green Globe Organisation | Event 01 — Click to expand">
+            <img src="assets/event-green-globe.jpg" alt="Green Globe Organisation Event 01" loading="lazy">
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-1.5 pb-1 pt-3 text-[8.5px] font-mono font-bold text-white text-left leading-tight truncate">Green Globe &bull; 01</span>
           </button>
-          <button type="button" class="impact-image-card border border-white/20 p-0" onclick="openShowcaseModal(2)" title="Medical &amp; Healthcare — Click to expand">
-            <img src="assets/medical.jpg" alt="Accessible Healthcare and Wellness" loading="lazy">
+          <button type="button" class="impact-image-card border border-white/20 p-0 group" onclick="openShowcaseModal(2)" title="Limitless Luminaries — 360LL Event — Click to expand">
+            <img src="assets/event-limitless-luminaries.jpg" alt="Limitless Luminaries 360LL Event" loading="lazy">
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-1.5 pb-1 pt-3 text-[8.5px] font-mono font-bold text-white text-left leading-tight truncate">360LL Showcase</span>
           </button>
         </div>
 
@@ -633,31 +644,31 @@
   </div>
 
   <script>
-    // 6-Item Showcase Gallery (3 Impact Photos + 3 Magazine Covers)
+    // 6-Item Showcase Gallery (3 360LL Events + 3 Magazine Covers)
     const galleryItems = [
       {
-        src: 'assets/restoration.jpg',
-        title: 'Restoration & Heritage Preservation',
-        caption: '200+ Restoration Projects — Reviving heritage, culture, and natural resources with projects that preserve identity while building sustainable progress.',
+        src: 'assets/event-wbc-inauguration.jpg',
+        title: 'Event — WBC Inauguration',
+        caption: "Women's Business Circle (WBC) Inauguration — Official ecosystem launch bringing together entrepreneurs, leaders, and community partners.",
         type: 'cyan',
-        actionLabel: 'Explore 360CC Impact ↗',
-        actionUrl: 'https://www.360cc.org/about'
+        actionLabel: 'Watch Event on YouTube ↗',
+        actionUrl: 'https://youtu.be/WMU-AlJWn8w'
       },
       {
-        src: 'assets/education.jpg',
-        title: 'Education & Skill Development',
-        caption: 'Empowering future generations with quality learning, skill development, and opportunities that open doors to brighter futures.',
+        src: 'assets/event-green-globe.jpg',
+        title: 'Event — Green Globe Organisation | Event 01',
+        caption: 'Green Globe Organisation inaugural event session presented under the 360CC / 360LL community network.',
         type: 'cyan',
-        actionLabel: 'Explore 360CC Programs ↗',
-        actionUrl: 'https://www.360cc.org/'
+        actionLabel: 'Watch Event on YouTube ↗',
+        actionUrl: 'https://youtu.be/QOdcCAQq4rM'
       },
       {
-        src: 'assets/medical.jpg',
-        title: 'Medical & Accessible Healthcare',
-        caption: "Delivering accessible healthcare, wellness programs, and medical support that put people's health and dignity first.",
+        src: 'assets/event-limitless-luminaries.jpg',
+        title: 'Event — Limitless Luminaries (360LL)',
+        caption: 'Limitless Luminaries — Voices of Vision feature session spotlighting inspiring leaders and global changemakers.',
         type: 'cyan',
-        actionLabel: 'Connect with 360CC ↗',
-        actionUrl: 'https://www.360cc.org/contact'
+        actionLabel: 'Watch Event on YouTube ↗',
+        actionUrl: 'https://youtu.be/otQkdhhsXBw'
       },
       {
         src: 'assets/minnal-cover.jpg',
