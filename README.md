@@ -7,11 +7,11 @@ A single-screen interactive presentation dashboard inspired by [avgpresentation.
 - **Single-Viewport Expo Layout**: Glassmorphic header with official logo, pulsing `5M+ Views` Global Reach badge, ecosystem portal links, quick contact chips (`IN` / `UAE` / Email), and fullscreen toggle.
 - **Left Panel — `360CC Mandram & Impact` (Cyan)**:
   - 6 clickable pillars (*Restoration & Heritage, Education & Skills, City Farming, Medical & Healthcare, Unity Beyond Bias, Members By-Laws*)
-  - Embedded 16:9 showcase reel from `@360pothumandram` (*WBC Inauguration*)
+  - Embedded 16:9 podcast video: *Voices of Vision 05 — Good Human Index* (`lObNDcBhk3E`)
   - 3 interactive impact photo cards + verified KPI strip (`50K+ Lives`, `200+ Heritage`, `300+ City Farms`, `10+ Yrs`) + Strategic Partners (*WBC, AVG Graphics, Minnal Parithi*)
 - **Right Panel — `Voices of Vision & Media` (Orange)**:
   - 6 clickable publishing topics (*Digital E-Books, Video Podcasts, Limitless Luminaries, Minnal Parithi Media, Feathers Anthology, Strategic Partners*)
-  - Embedded 16:9 showcase reel from `@360pothumandram` (*Socio Broadcasting*)
+  - Embedded 16:9 podcast video: *Voice of Vision 05 — Rizwan Adatia (COGEF Group & Vision Exports)* (`3zR7GXLtcik`)
   - 3 portrait magazine cover cards (*Minnal Parithi, Limitless Luminaries, Feathers*)
 - **Interactive Modals**:
   - Global Impact & Connect modal (KPIs, WhatsApp, UAE Desk, Email, Digital Flipbook CTA)
