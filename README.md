@@ -1,0 +1,29 @@
+# Limitless Luminaries (360CC) — Presentation Showcase
+
+A single-screen interactive presentation dashboard inspired by [avgpresentation.vercel.app](https://avgpresentation.vercel.app/), showcasing **Limitless Luminaries — Unleash the Power of Human Potential** ([www.360cc.org](https://www.360cc.org/)).
+
+## Highlights
+
+- **Single-Viewport Expo Layout**: Glassmorphic header with official logo, pulsing `5M+ Views` Global Reach badge, ecosystem portal links, quick contact chips (`IN` / `UAE` / Email), and fullscreen toggle.
+- **Left Panel — `360CC Mandram & Impact` (Cyan)**:
+  - 6 clickable pillars (*Restoration & Heritage, Education & Skills, City Farming, Medical & Healthcare, Unity Beyond Bias, Members By-Laws*)
+  - Embedded 16:9 showcase reel from `@360pothumandram` (*WBC Inauguration*)
+  - 3 interactive impact photo cards + verified KPI strip (`50K+ Lives`, `200+ Heritage`, `300+ City Farms`, `10+ Yrs`) + Strategic Partners (*WBC, AVG Graphics, Minnal Parithi*)
+- **Right Panel — `Voices of Vision & Media` (Orange)**:
+  - 6 clickable publishing topics (*Digital E-Books, Video Podcasts, Limitless Luminaries, Minnal Parithi Media, Feathers Anthology, Strategic Partners*)
+  - Embedded 16:9 showcase reel from `@360pothumandram` (*Socio Broadcasting*)
+  - 3 portrait magazine cover cards (*Minnal Parithi, Limitless Luminaries, Feathers*)
+- **Interactive Modals**:
+  - Global Impact & Connect modal (KPIs, WhatsApp, UAE Desk, Email, Digital Flipbook CTA)
+  - Topic detail modal for all 12 items
+  - Full-resolution 6-item Lightbox gallery with keyboard navigation (`←`, `→`, `Escape`)
+
+## Run Locally
+
+Open `index.html` directly in a browser, or serve statically:
+
+```bash
+npx serve .
+```
+
+Zero build step required — deploy directly to Vercel or GitHub Pages.

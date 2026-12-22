@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Limitless Luminaries | 360CC — Unleash the Power of Human Potential</title>
+  <meta name="description" content="Limitless Luminaries (360CC) — Unleash the Power of Human Potential. Restoration, Education, City Farming, Healthcare, Digital E-Magazines &amp; Video Podcasts.">
+  <link rel="icon" type="image/png" href="assets/ll-logo.png">
+
+  <!-- Open Graph & Social Cards -->
+  <meta property="og:title" content="Limitless Luminaries | 360CC — Unleash the Power of Human Potential">
+  <meta property="og:description" content="360CC Mandram &amp; Impact • Digital E-Books, Video Podcasts &amp; Strategic Partners. www.360cc.org">
+  <meta property="og:image" content="assets/magazine-cover.png">
+  <meta property="og:url" content="https://www.360cc.org">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            serifTitle: ['"Playfair Display"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ll: {
+              dark: '#6b7280',
+              card: '#181c24',
+              border: '#4b5563',
+              cyan: '#00f0ff',
+              orange: '#ff5c28',
+              orangeDot: '#e2583e',
+              gold: '#f5b841',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: #6b7280;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .topic-item {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 28px;
+      line-height: 1.15;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .topic-item:hover {
+      background: rgba(0, 0, 0, 0.45);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .topic-item-cyan:hover {
+      border-color: rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.18);
+    }
+
+    .topic-item-orange:hover {
+      border-color: rgba(255, 92, 40, 0.65);
+      box-shadow: 0 0 10px rgba(255, 92, 40, 0.18);
+    }
+
+    /* True 16:9 Cinema Rectangle Video Box */
+    .video-rectangle-box {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 16 / 9;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000000;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 640px) {
+      .video-rectangle-box {
+        max-width: 100%;
+      }
+    }
+
+    .video-rectangle-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Landscape 4:3 Impact Photo Card (Left Panel) */
+    .impact-image-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #12151b;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .impact-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .impact-image-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .impact-image-card:hover {
+      box-shadow: 0 6px 16px -2px rgba(0, 240, 255, 0.4);
+      border-color: #00f0ff;
+    }
+
+    /* Full Portrait 3:4 Magazine Cover Card (Right Panel) */
+    .full-image-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #12151b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .full-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .full-image-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .full-image-card-orange:hover {
+      box-shadow: 0 6px 16px -2px rgba(255, 92, 40, 0.4);
+      border-color: #ff5c28;
+    }
+
+    /* Star Badge Animation */
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.7)); }
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 20px rgba(245, 158, 11, 1)); }
+    }
+    .animate-star-pulse {
+      animation: starPulse 2.5s infinite ease-in-out;
+    }
+
+    /* Subtle Modal Entry */
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalIn 0.18s ease-out;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col justify-between p-2 sm:p-2.5 text-slate-100">
+
+  <!-- ==================================================================== -->
+  <!-- TOP HEADER ROW:                                                      -->
+  <!-- LEFT: LOGO + STAR BADGE | CENTER: TITLE + 4 LINKS | RIGHT: CONTACTS  -->
+  <!-- ==================================================================== -->
+  <header class="w-full max-w-7xl mx-auto px-2.5 sm:px-3 py-1.5 flex flex-col md:flex-row items-center justify-between gap-2 border border-white/20 bg-black/40 backdrop-blur-md rounded-xl shadow-lg shrink-0 mb-1">
+
+    <!-- LEFT SIDE: LIMITLESS LUMINARIES LOGO + GLOBAL IMPACT STAR BADGE -->
+    <div class="flex items-center justify-center md:justify-start gap-2.5 w-full md:w-1/4 shrink-0">
+      <a href="https://www.360cc.org" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 group shrink-0" title="Limitless Luminaries Official">
+        <img src="assets/ll-logo.png" alt="Limitless Luminaries 360CC Logo" class="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(245,184,65,0.35)]">
+      </a>
+      <!-- GLOBAL IMPACT STAR BADGE -->
+      <button type="button" onclick="toggleImpactModal()"
+              class="animate-star-pulse flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-slate-950 font-black shadow-[0_0_18px_rgba(245,158,11,0.55)] border border-yellow-200 hover:scale-105 active:scale-95 transition-all cursor-pointer shrink-0"
+              title="Click to view 360CC Global Impact &amp; Connect">
+        <span class="text-sm sm:text-base text-amber-950 leading-none">★</span>
+        <div class="flex flex-col text-left leading-none font-mono">
+          <span class="text-[7.5px] uppercase tracking-wider text-amber-950 font-extrabold">Global Reach</span>
+          <span class="text-[11px] sm:text-xs font-black text-black tracking-tight">5M+ VIEWS</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- CENTER: LIMITLESS LUMINARIES & 4 ECOSYSTEM LINKS -->
+    <div class="flex flex-col items-center justify-center text-center w-full md:w-2/4 shrink-0">
+      <div class="text-[9px] sm:text-[10px] font-mono tracking-widest text-slate-300 uppercase font-bold">
+        UNLEASH THE POWER OF HUMAN POTENTIAL
+      </div>
+      <h1 class="text-xl sm:text-2xl md:text-[27px] font-display font-extrabold uppercase tracking-tight text-white leading-none mt-0.5">
+        LIMITLESS <span class="text-ll-cyan">LUMINARIES</span>
+      </h1>
+
+      <!-- 4 ECOSYSTEM PORTAL LINKS -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[10px] sm:text-[10.5px] font-mono font-bold mt-1 text-slate-300">
+        <a href="https://www.360cc.org" target="_blank" rel="noopener noreferrer" class="text-ll-cyan hover:underline transition-colors">www.360cc.org</a>
+        <span class="text-white/25">&bull;</span>
+        <a href="https://www.369cc.org" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline transition-colors">www.369cc.org</a>
+        <span class="text-white/25">&bull;</span>
+        <a href="https://www.avg.graphics" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline transition-colors">www.avg.graphics</a>
+        <span class="text-white/25">&bull;</span>
+        <a href="https://www.minnalparithi.com" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline transition-colors">www.minnalparithi.com</a>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: BOLD CONTACT CHIPS -->
+    <div class="flex flex-wrap items-center justify-center md:justify-end gap-1.5 sm:gap-2 w-full md:w-1/4 shrink-0 font-mono">
+      <a href="tel:+919840401565" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-white/5 border border-white/15 hover:border-ll-cyan hover:bg-white/10 text-white transition-all flex items-center gap-1 shadow-sm text-xs font-mono font-bold whitespace-nowrap">
+        <span class="text-ll-cyan font-black">&#9742;</span>
+        <span class="text-slate-400 font-semibold text-[10px]">IN:</span>
+        <span class="font-extrabold text-white tracking-wide">+91 9840401565</span>
+      </a>
+      <a href="tel:+971501840539" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-white/5 border border-white/15 hover:border-ll-cyan hover:bg-white/10 text-white transition-all flex items-center gap-1 shadow-sm text-xs font-mono font-bold whitespace-nowrap">
+        <span class="text-ll-cyan font-black">&#9742;</span>
+        <span class="text-slate-400 font-semibold text-[10px]">UAE:</span>
+        <span class="font-extrabold text-white tracking-wide">+971 501840539</span>
+      </a>
+      <a href="mailto:pm360.cc@gmail.com" class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-ll-cyan/15 border border-ll-cyan/40 hover:bg-ll-cyan/25 text-ll-cyan transition-all flex items-center gap-1 shadow-sm text-xs font-mono font-extrabold whitespace-nowrap">
+        <span class="font-black">&#9993;</span>
+        <span>pm360.cc@gmail.com</span>
+      </a>
+      <button type="button" onclick="toggleFullscreen()" title="Toggle Fullscreen" class="hidden sm:flex px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors items-center gap-1 text-[10px] font-mono cursor-pointer">
+        <span>&#x26F6;</span>
+      </button>
+    </div>
+
+  </header>
+
+  <!-- ==================================================================== -->
+  <!-- MAIN VIEWPORT: 360CC MANDRAM & IMPACT (LEFT) | MEDIA & E-BOOKS (RIGHT)-->
+  <!-- ==================================================================== -->
+  <main class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 max-w-7xl mx-auto w-full flex-1">
+
+    <!-- ============================================================ -->
+    <!-- LEFT SIDE: 360CC MANDRAM & IMPACT (CYAN)                     -->
+    <!-- FLOW: 1. 6 TOPICS -> 2. 16:9 VIDEO -> 3. PHOTOS + STATS      -->
+    <!-- ============================================================ -->
+    <section class="bg-ll-card border border-ll-cyan/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-between gap-2">
+
+      <!-- Section Title -->
+      <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-ll-cyan"></span>
+          <h2 class="text-sm sm:text-base font-display font-bold text-white tracking-wide uppercase">
+            360CC Mandram &amp; Impact
+          </h2>
+        </div>
+        <span class="text-[9.5px] font-mono text-ll-cyan/90 font-semibold hidden sm:inline">Rated 4.9 / 5 &bull; Est. 2012</span>
+      </div>
+
+      <!-- 1. FIRST: 6 CORE PILLARS (CLICKABLE FOR DETAILS) -->
+      <div class="grid grid-cols-2 gap-1 shrink-0">
+        <button type="button" onclick="openTopicModal('restoration')" class="topic-item topic-item-cyan">
+          <span class="font-mono text-[9px] font-bold text-sky-400 bg-sky-500/20 px-1 rounded shrink-0">01</span>
+          <span class="text-white leading-tight truncate">Restoration &amp; Heritage</span>
+        </button>
+        <button type="button" onclick="openTopicModal('education')" class="topic-item topic-item-cyan">
+          <span class="font-mono text-[9px] font-bold text-emerald-400 bg-emerald-500/20 px-1 rounded shrink-0">02</span>
+          <span class="text-white leading-tight truncate">Education &amp; Skills</span>
+        </button>
+        <button type="button" onclick="openTopicModal('city-farming')" class="topic-item topic-item-cyan">
+          <span class="font-mono text-[9px] font-bold text-amber-400 bg-amber-500/20 px-1 rounded shrink-0">03</span>
+          <span class="text-white leading-tight truncate">City Farming</span>
+        </button>
+        <button type="button" onclick="openTopicModal('medical')" class="topic-item topic-item-cyan">
+          <span class="font-mono text-[9px] font-bold text-blue-400 bg-blue-500/20 px-1 rounded shrink-0">04</span>
+          <span class="text-white leading-tight truncate">Medical &amp; Healthcare</span>
+        </button>
+        <button type="button" onclick="openTopicModal('comradeship')" class="topic-item topic-item-cyan">
+          <span class="font-mono text-[9px] font-bold text-emerald-400 bg-emerald-500/20 px-1 rounded shrink-0">05</span>
+          <span class="text-white leading-tight truncate">Unity Beyond Bias</span>
+        </button>
+        <button type="button" onclick="openTopicModal('bylaws')" class="topic-item topic-item-cyan">
+          <span class="font-mono text-[9px] font-bold text-amber-400 bg-amber-500/20 px-1 rounded shrink-0">06</span>
+          <span class="text-white leading-tight truncate">Members By-Laws</span>
+        </button>
+      </div>
+
+      <!-- 2. NEXT: 16:9 CINEMA VIDEO (OFFICIAL @360pothumandram CHANNEL) -->
+      <div class="w-full flex flex-col items-center justify-center shrink-0">
+        <div class="video-rectangle-box border border-ll-cyan/50">
+          <iframe
+            id="impact-video"
+            src="https://www.youtube-nocookie.com/embed/WMU-AlJWn8w?rel=0&modestbranding=1&playsinline=1"
+            title="360CC &amp; WBC Global Network Inauguration"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="w-full max-w-[390px] flex items-center justify-between text-[9px] font-mono text-slate-400 mt-0.5 px-1">
+          <span class="text-ll-cyan font-semibold">16:9 Cinema Reel &bull; WBC Inauguration</span>
+          <a href="https://youtu.be/WMU-AlJWn8w" target="_blank" rel="noopener noreferrer" class="hover:text-ll-cyan transition-colors flex items-center gap-1 font-semibold">
+            <span>Watch on YouTube</span>
+            <span>&nearr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. IMPACT SHOWCASE PHOTOS (4:3) + METRICS & STRATEGIC PARTNERS -->
+      <div class="bg-black/40 border border-white/10 rounded-lg p-1.5 flex flex-col gap-1.5 shrink-0">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" class="impact-image-card border border-white/20 p-0" onclick="openShowcaseModal(0)" title="Restoration &amp; Heritage — Click to expand">
+            <img src="assets/restoration.jpg" alt="Restoration and Heritage Preservation" loading="lazy">
+          </button>
+          <button type="button" class="impact-image-card border border-white/20 p-0" onclick="openShowcaseModal(1)" title="Education &amp; Skills — Click to expand">
+            <img src="assets/education.jpg" alt="Education and Youth Learning" loading="lazy">
+          </button>
+          <button type="button" class="impact-image-card border border-white/20 p-0" onclick="openShowcaseModal(2)" title="Medical &amp; Healthcare — Click to expand">
+            <img src="assets/medical.jpg" alt="Accessible Healthcare and Wellness" loading="lazy">
+          </button>
+        </div>
+
+        <!-- Compact Verified 360CC Impact Stats Row -->
+        <div class="grid grid-cols-4 gap-1 font-mono text-center">
+          <div class="bg-white/5 border border-white/10 rounded px-1 py-1">
+            <div class="text-[11px] sm:text-xs font-extrabold text-ll-cyan leading-none">50K+</div>
+            <div class="text-[8px] text-slate-300 uppercase tracking-wide mt-0.5 leading-none">Lives</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded px-1 py-1">
+            <div class="text-[11px] sm:text-xs font-extrabold text-emerald-400 leading-none">200+</div>
+            <div class="text-[8px] text-slate-300 uppercase tracking-wide mt-0.5 leading-none">Heritage</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded px-1 py-1">
+            <div class="text-[11px] sm:text-xs font-extrabold text-amber-400 leading-none">300+</div>
+            <div class="text-[8px] text-slate-300 uppercase tracking-wide mt-0.5 leading-none">City Farms</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded px-1 py-1">
+            <div class="text-[11px] sm:text-xs font-extrabold text-white leading-none">10+ Yrs</div>
+            <div class="text-[8px] text-slate-300 uppercase tracking-wide mt-0.5 leading-none">Service</div>
+          </div>
+        </div>
+
+        <!-- Official Strategic Partners Strip -->
+        <div class="flex items-center justify-between gap-2 bg-white/5 border border-white/10 rounded px-2 py-1">
+          <span class="text-[8.5px] font-mono uppercase tracking-wider text-slate-400 font-bold shrink-0">Partners:</span>
+          <div class="flex items-center justify-end gap-2.5 sm:gap-3 flex-wrap">
+            <a href="https://womensbusinesscircle.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:opacity-100 opacity-90 transition-opacity" title="Women's Business Circle — Premium Partner">
+              <img src="assets/wbc-logo.png" alt="Women's Business Circle" class="h-5 w-5 object-contain rounded-sm bg-white/90 p-0.5">
+              <span class="text-[9px] font-mono font-bold text-slate-200 hidden sm:inline">WBC</span>
+            </a>
+            <a href="https://avg.graphics" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:opacity-100 opacity-90 transition-opacity" title="AVG Graphics — Design Partner">
+              <img src="assets/avg-logo.png" alt="AVG Graphics" class="h-5 w-5 object-contain rounded-sm bg-white/90 p-0.5">
+              <span class="text-[9px] font-mono font-bold text-slate-200 hidden sm:inline">AVG Graphics</span>
+            </a>
+            <a href="https://minnalparithi.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:opacity-100 opacity-90 transition-opacity" title="Minnal Parithi — Technology &amp; Media Partner">
+              <img src="assets/minnal-logo.png" alt="Minnal Parithi" class="h-5 w-5 object-contain rounded-sm bg-white/90 p-0.5">
+              <span class="text-[9px] font-mono font-bold text-slate-200 hidden sm:inline">Minnal Parithi</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- RIGHT SIDE: VOICES OF VISION & MEDIA (ORANGE)                -->
+    <!-- FLOW: 1. 6 TOPICS -> 2. 16:9 VIDEO -> 3. 3:4 MAG COVERS      -->
+    <!-- ============================================================ -->
+    <section class="bg-ll-card border border-ll-orange/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-between gap-2">
+
+      <!-- Section Title -->
+      <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-ll-orange"></span>
+          <h2 class="text-sm sm:text-base font-display font-bold text-white tracking-wide uppercase">
+            Voices of Vision &amp; Media
+          </h2>
+        </div>
+        <a href="https://online.fliphtml5.com/gxbxm/mqpl/#p=1" target="_blank" rel="noopener noreferrer" class="text-[9.5px] font-mono text-ll-orange hover:underline font-semibold hidden sm:inline">Read E-Book &nearr;</a>
+      </div>
+
+      <!-- 1. FIRST: 6 PUBLISHING & MEDIA TOPICS (CLICKABLE FOR DETAILS) -->
+      <div class="grid grid-cols-2 gap-1 shrink-0">
+        <button type="button" onclick="openTopicModal('ebooks')" class="topic-item topic-item-orange">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
+          <span class="text-white font-serifTitle leading-tight truncate">Digital E-Books</span>
+        </button>
+        <button type="button" onclick="openTopicModal('podcasts')" class="topic-item topic-item-orange">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
+          <span class="text-white font-serifTitle leading-tight truncate">Video Podcasts</span>
+        </button>
+        <button type="button" onclick="openTopicModal('luminaries')" class="topic-item topic-item-orange">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
+          <span class="text-white font-serifTitle leading-tight truncate">Limitless Luminaries</span>
+        </button>
+        <button type="button" onclick="openTopicModal('minnal')" class="topic-item topic-item-orange">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
+          <span class="text-white font-serifTitle leading-tight truncate">Minnal Parithi Media</span>
+        </button>
+        <button type="button" onclick="openTopicModal('feathers')" class="topic-item topic-item-orange">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
+          <span class="text-white font-serifTitle leading-tight truncate">Feathers Anthology</span>
+        </button>
+        <button type="button" onclick="openTopicModal('partners')" class="topic-item topic-item-orange">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
+          <span class="text-white font-serifTitle leading-tight truncate">Strategic Partners</span>
+        </button>
+      </div>
+
+      <!-- 2. NEXT: 16:9 CINEMA VIDEO (OFFICIAL @360pothumandram CHANNEL) -->
+      <div class="w-full flex flex-col items-center justify-center shrink-0">
+        <div class="video-rectangle-box border border-ll-orange/50">
+          <iframe
+            id="media-video"
+            src="https://www.youtube-nocookie.com/embed/fwVA6LasJgU?rel=0&modestbranding=1&playsinline=1"
+            title="Socio Broadcasting &amp; Digital Media Showcase"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="w-full max-w-[390px] flex items-center justify-between text-[9px] font-mono text-slate-400 mt-0.5 px-1">
+          <span class="text-ll-orange font-semibold">16:9 Cinema Reel &bull; Socio Broadcasting</span>
+          <a href="https://youtu.be/fwVA6LasJgU" target="_blank" rel="noopener noreferrer" class="hover:text-ll-orange transition-colors flex items-center gap-1 font-semibold">
+            <span>Watch on YouTube</span>
+            <span>&nearr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. FULL PORTRAIT MAGAZINE COVERS (3:4 - CLEAN, NO CAPTIONS) -->
+      <div class="bg-black/40 border border-white/10 rounded-lg p-1.5 shrink-0">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" class="full-image-card full-image-card-orange border border-white/20 p-1" onclick="openShowcaseModal(3)" title="Minnal Parithi Weekly Magazine — Click to expand">
+            <img src="assets/minnal-cover.jpg" alt="Minnal Parithi Weekly Global Media Cover" loading="lazy">
+          </button>
+          <button type="button" class="full-image-card full-image-card-orange border border-white/20 p-1" onclick="openShowcaseModal(4)" title="Limitless Luminaries Magazine — Click to expand">
+            <img src="assets/magazine-cover.png" alt="Limitless Luminaries — The Power of Perspective Cover" loading="lazy">
+          </button>
+          <button type="button" class="full-image-card full-image-card-orange border border-white/20 p-1" onclick="openShowcaseModal(5)" title="Feathers Community Anthology — Click to expand">
+            <img src="assets/feathers-cover.jpg" alt="Feathers Women's Creative Connect Anthology Cover" loading="lazy">
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================================================================== -->
+  <!-- BOTTOM FOOTER (MINIMAL ECOSYSTEM ROW)                                -->
+  <!-- ==================================================================== -->
+  <footer class="flex flex-wrap items-center justify-between px-3 py-1 border border-white/20 bg-black/40 backdrop-blur-md rounded-xl shadow-lg text-[9px] sm:text-[9.5px] font-mono text-slate-200 mt-1 w-full max-w-7xl mx-auto gap-2 shrink-0">
+    <div class="flex items-center gap-1.5">
+      <span class="w-1.5 h-1.5 rounded-full bg-ll-cyan animate-pulse"></span>
+      <span class="text-slate-400 font-semibold uppercase tracking-wider">360CC Ecosystem:</span>
+      <span class="text-slate-300">Chennai, India &bull; Dubai, UAE &bull; 50,000+ Lives Touched</span>
+    </div>
+
+    <div class="flex items-center gap-3 font-bold text-slate-400">
+      <a href="https://www.360cc.org" target="_blank" rel="noopener noreferrer" class="text-ll-cyan hover:underline">www.360cc.org</a>
+      <span>&bull;</span>
+      <span class="text-amber-300">&#9733; 4.9/5</span>
+      <span>&bull;</span>
+      <span class="text-slate-400">&copy; 2026 Limitless Luminaries</span>
+    </div>
+  </footer>
+
+  <!-- ==================================================================== -->
+  <!-- GLOBAL IMPACT & CONNECT MODAL (TRIGGERED FROM TOP GOLD STAR BADGE)   -->
+  <!-- ==================================================================== -->
+  <div id="impact-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4" onclick="closeImpactModal()">
+    <div class="modal-animate relative max-w-md w-full bg-ll-card border-2 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-[0_0_50px_rgba(245,158,11,0.4)] text-center flex flex-col items-center" onclick="event.stopPropagation()">
+
+      <button type="button" onclick="closeImpactModal()" class="absolute top-2.5 right-2.5 text-slate-400 hover:text-white text-lg font-bold w-7 h-7 rounded-full bg-white/10 flex items-center justify-center leading-none cursor-pointer">
+        &times;
+      </button>
+
+      <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 flex items-center justify-center text-2xl sm:text-3xl shadow-lg border-2 border-yellow-100 mb-2">
+        ★
+      </div>
+
+      <div class="text-[9.5px] font-mono tracking-widest text-amber-400 uppercase font-black">
+        LIMITLESS LUMINARIES &bull; 360CC
+      </div>
+      <h3 class="text-xl sm:text-2xl font-display font-extrabold text-white mt-0.5">
+        GLOBAL <span class="text-amber-400">5M+ REACH</span>
+      </h3>
+      <p class="text-xs text-slate-300 mt-1.5 font-sans leading-relaxed">
+        Empowering conversations with knowledge and connecting communities through innovative research, digital magazines, video podcasts, and social initiatives since <strong>2012</strong>.
+      </p>
+
+      <!-- Impact KPIs -->
+      <div class="grid grid-cols-2 gap-2 w-full mt-3 font-mono">
+        <div class="bg-white/5 border border-white/10 rounded-lg p-2">
+          <div class="text-base font-extrabold text-ll-cyan">50,000+</div>
+          <div class="text-[9px] text-slate-400 uppercase">Lives Touched</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg p-2">
+          <div class="text-base font-extrabold text-emerald-400">200+</div>
+          <div class="text-[9px] text-slate-400 uppercase">Restoration Projects</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg p-2">
+          <div class="text-base font-extrabold text-amber-400">300+</div>
+          <div class="text-[9px] text-slate-400 uppercase">City Farming Units</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-lg p-2">
+          <div class="text-base font-extrabold text-ll-orange">5M+</div>
+          <div class="text-[9px] text-slate-400 uppercase">Magazine &amp; Podcast Views</div>
+        </div>
+      </div>
+
+      <!-- Direct Connect Actions -->
+      <div class="mt-3.5 flex flex-col gap-2 w-full font-mono text-xs font-bold">
+        <a href="https://wa.me/919840401565?text=Hello%20Limitless%20Luminaries%20(360CC),%20I%20would%20like%20to%20connect%20and%20learn%20more." target="_blank" rel="noopener noreferrer"
+           class="w-full py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center gap-2 shadow-md transition-all">
+          <span>💬 WhatsApp Connect (+91 9840401565)</span>
+        </a>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="tel:+971501840539"
+             class="py-2 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center gap-1 transition-all text-[11px]">
+            <span>☎ UAE Desk</span>
+          </a>
+          <a href="mailto:pm360.cc@gmail.com?subject=Connect%20with%20Limitless%20Luminaries%20(360CC)"
+             class="py-2 px-2 rounded-lg bg-ll-cyan/15 hover:bg-ll-cyan/25 text-ll-cyan border border-ll-cyan/40 flex items-center justify-center gap-1 transition-all text-[11px]">
+            <span>✉ Email 360CC</span>
+          </a>
+        </div>
+        <a href="https://online.fliphtml5.com/gxbxm/mqpl/#p=1" target="_blank" rel="noopener noreferrer"
+           class="w-full py-2 px-3 rounded-lg bg-ll-orange/20 hover:bg-ll-orange/30 text-orange-300 border border-ll-orange/40 flex items-center justify-center gap-2 transition-all">
+          <span>📖 Read Digital E-Book Flipbook &nearr;</span>
+        </a>
+      </div>
+
+      <div class="text-[9px] font-mono text-slate-400 mt-3 leading-snug">
+        3/7, Senthamzhl Nagar, Medavakkam, Chennai – 600100<br>
+        Click anywhere outside to close
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- TOPIC DETAIL MODAL (CLICK ANY OF THE 12 TOPIC PILLS)                 -->
+  <!-- ==================================================================== -->
+  <div id="topic-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4" onclick="closeTopicModal()">
+    <div id="topic-modal-card" class="modal-animate relative max-w-md w-full bg-ll-card border border-ll-cyan/50 rounded-2xl p-4 sm:p-5 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/10">
+        <span id="topic-modal-eyebrow" class="text-[10px] font-mono font-bold uppercase tracking-widest text-ll-cyan">360CC Pillar</span>
+        <button type="button" onclick="closeTopicModal()" class="text-slate-400 hover:text-white text-lg font-bold w-7 h-7 rounded-full bg-white/10 flex items-center justify-center leading-none cursor-pointer">&times;</button>
+      </div>
+      <h3 id="topic-modal-title" class="text-xl font-display font-extrabold text-white"></h3>
+      <p id="topic-modal-body" class="text-sm text-slate-300 mt-2 leading-relaxed font-sans"></p>
+      <div id="topic-modal-meta" class="mt-3 text-[11px] font-mono text-slate-400"></div>
+      <div class="mt-4 flex items-center justify-between gap-2">
+        <a id="topic-modal-link" href="https://www.360cc.org" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-lg bg-ll-cyan/15 hover:bg-ll-cyan/25 border border-ll-cyan/40 text-ll-cyan font-mono text-xs font-bold transition-all">
+          Explore on 360cc.org &nearr;
+        </a>
+        <button type="button" onclick="closeTopicModal()" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-mono text-xs font-bold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- HIGH-RES LIGHTBOX MODAL (SHOWS ALL 6 SHOWCASE IMAGES FULL SIZE)      -->
+  <!-- ==================================================================== -->
+  <div id="showcase-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-3" onclick="closeShowcaseModal()">
+    <div class="modal-animate relative max-w-sm sm:max-w-md md:max-w-lg w-full max-h-[92vh] flex flex-col items-center bg-ll-card p-3 rounded-xl border border-white/20 shadow-2xl" onclick="event.stopPropagation()">
+
+      <!-- Modal Header -->
+      <div class="w-full flex items-center justify-between pb-1.5 mb-1.5 border-b border-white/10">
+        <span id="showcase-modal-title" class="text-xs font-mono font-bold uppercase tracking-wider text-ll-cyan">Full Image Preview</span>
+        <button type="button" onclick="closeShowcaseModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2 py-0.5 rounded bg-white/10 leading-none cursor-pointer">
+          &times;
+        </button>
+      </div>
+
+      <!-- Image Display with Prev/Next Controls -->
+      <div class="relative w-full flex items-center justify-center my-1">
+        <button type="button" onclick="prevShowcaseItem()" class="absolute left-1 z-10 bg-black/70 hover:bg-black/90 text-white rounded-full p-2.5 text-sm border border-white/20 cursor-pointer shadow-lg" aria-label="Previous image">&larr;</button>
+        <img id="showcase-modal-img" src="" alt="High-Res Preview" class="w-auto max-h-[62vh] rounded-lg shadow-2xl border border-white/20 object-contain">
+        <button type="button" onclick="nextShowcaseItem()" class="absolute right-1 z-10 bg-black/70 hover:bg-black/90 text-white rounded-full p-2.5 text-sm border border-white/20 cursor-pointer shadow-lg" aria-label="Next image">&rarr;</button>
+      </div>
+
+      <!-- Modal Caption, Action Link & Counter -->
+      <div id="showcase-modal-caption" class="text-xs font-mono text-slate-300 mt-2 text-center leading-snug font-medium"></div>
+      <a id="showcase-modal-action" href="https://www.360cc.org" target="_blank" rel="noopener noreferrer" class="mt-2 hidden px-3 py-1 rounded-full bg-ll-orange/20 border border-ll-orange/50 text-orange-300 hover:bg-ll-orange/30 font-mono text-[10px] font-bold transition-all"></a>
+      <div class="mt-2 flex items-center justify-between w-full text-[9px] font-mono text-slate-400 px-1">
+        <span>Click anywhere outside to close &bull; Arrow keys navigate</span>
+        <span id="showcase-modal-counter" class="text-ll-cyan font-bold">1 / 6</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 6-Item Showcase Gallery (3 Impact Photos + 3 Magazine Covers)
+    const galleryItems = [
+      {
+        src: 'assets/restoration.jpg',
+        title: 'Restoration & Heritage Preservation',
+        caption: '200+ Restoration Projects — Reviving heritage, culture, and natural resources with projects that preserve identity while building sustainable progress.',
+        type: 'cyan',
+        actionLabel: 'Explore 360CC Impact ↗',
+        actionUrl: 'https://www.360cc.org/about'
+      },
+      {
+        src: 'assets/education.jpg',
+        title: 'Education & Skill Development',
+        caption: 'Empowering future generations with quality learning, skill development, and opportunities that open doors to brighter futures.',
+        type: 'cyan',
+        actionLabel: 'Explore 360CC Programs ↗',
+        actionUrl: 'https://www.360cc.org/'
+      },
+      {
+        src: 'assets/medical.jpg',
+        title: 'Medical & Accessible Healthcare',
+        caption: "Delivering accessible healthcare, wellness programs, and medical support that put people's health and dignity first.",
+        type: 'cyan',
+        actionLabel: 'Connect with 360CC ↗',
+        actionUrl: 'https://www.360cc.org/contact'
+      },
+      {
+        src: 'assets/minnal-cover.jpg',
+        title: 'Minnal Parithi — Weekly Global Media',
+        caption: "South India's Global Media weekly magazine & worldwide broadcast powering community voices and 360CC stories.",
+        type: 'orange',
+        actionLabel: 'Visit Minnal Parithi ↗',
+        actionUrl: 'https://www.minnalparithi.com/weekly-magazines-blogs/categories/360cc'
+      },
+      {
+        src: 'assets/magazine-cover.png',
+        title: 'Limitless Luminaries — Voices of Vision',
+        caption: 'The Power of Perspective — Featuring Saumen Chakraborty & Khadeer Peer Shariff. Digital E-Magazine connecting global leaders.',
+        type: 'orange',
+        actionLabel: 'Read Digital Flipbook ↗',
+        actionUrl: 'https://online.fliphtml5.com/gxbxm/mqpl/#p=1'
+      },
+      {
+        src: 'assets/feathers-cover.jpg',
+        title: "Feathers — Women's Creative Connect",
+        caption: '360CC Community Anthology celebrating the power of female leadership, creativity, and global community voices.',
+        type: 'orange',
+        actionLabel: 'Open WBC Flipbook ↗',
+        actionUrl: 'https://online.fliphtml5.com/gxbxm/onhq/'
+      }
+    ];
+
+    // 12 Interactive Topic Modals (Authentic www.360cc.org copy)
+    const topicDetails = {
+      restoration: {
+        eyebrow: '360CC Pillar 01',
+        title: 'Restoration & Heritage',
+        body: 'Reviving heritage, culture, and natural resources with projects that preserve identity while building sustainable progress for future generations.',
+        meta: 'Milestone: 200+ Restoration Projects completed across communities.',
+        url: 'https://www.360cc.org/about',
+        label: 'View About 360CC ↗',
+        type: 'cyan'
+      },
+      education: {
+        eyebrow: '360CC Pillar 02',
+        title: 'Education & Skill Development',
+        body: 'Empowering future generations with quality learning, humanities knowledge, skill development, and opportunities that open doors to brighter futures.',
+        meta: 'Focus: Accessible learning & academic excellence since 2012.',
+        url: 'https://www.360cc.org/',
+        label: 'Explore Education ↗',
+        type: 'cyan'
+      },
+      'city-farming': {
+        eyebrow: '360CC Pillar 03',
+        title: 'City Farming & Sustainability',
+        body: 'Promoting urban agriculture for self-sufficiency, healthy living, and greener cities through innovative, community-led farming practices.',
+        meta: 'Milestone: 300+ City Farming Initiatives driving sustainable food & income.',
+        url: 'https://www.360cc.org/',
+        label: 'See City Farming ↗',
+        type: 'cyan'
+      },
+      medical: {
+        eyebrow: '360CC Pillar 04',
+        title: 'Medical & Healthcare Support',
+        body: "Delivering accessible healthcare, wellness programs, and medical support that put people's health, dignity, and family wellbeing first.",
+        meta: 'Impact: Part of 50,000+ lives touched across India & global hubs.',
+        url: 'https://www.360cc.org/contact',
+        label: 'Contact 360CC ↗',
+        type: 'cyan'
+      },
+      comradeship: {
+        eyebrow: '360CC Pillar 05',
+        title: 'Comradeship Beyond Caste, Creed & Religion',
+        body: 'Building unity and friendship among all regardless of background, acting without personal bias, and championing hard work and civic duty.',
+        meta: 'Core Ethos: Unity, fairness, and 6.5 productive hours of dedication daily.',
+        url: 'https://www.360cc.org/mandram',
+        label: 'Read Mandram Values ↗',
+        type: 'cyan'
+      },
+      bylaws: {
+        eyebrow: '360CC Pillar 06',
+        title: '360CC Members By-Laws',
+        body: 'Clear governance framework outlining officer roles, election procedures, transparent accountability, and member responsibilities within Pothu Mandram.',
+        meta: 'Governance: Transparent approach with measurable social outcomes.',
+        url: 'https://www.360cc.org/mandram',
+        label: 'Open Mandram Page ↗',
+        type: 'cyan'
+      },
+      ebooks: {
+        eyebrow: 'Digital Publishing',
+        title: 'Digital E-Books & Magazines',
+        body: 'Interactive FlipHTML5 digital magazines bringing together global voices of vision, research essays, leadership stories, and community anthologies.',
+        meta: 'Reach: 5M+ global views across E-Magazines & Podcasts.',
+        url: 'https://online.fliphtml5.com/gxbxm/mqpl/#p=1',
+        label: 'Read Flipbook Now ↗',
+        type: 'orange'
+      },
+      podcasts: {
+        eyebrow: 'Audio & Video Media',
+        title: 'Video Podcasts',
+        body: 'Watch engaging video conversations, expert insights in the humanities, entrepreneur interviews, and inspiring community stories from around the world.',
+        meta: 'Channel: @360pothumandram on YouTube.',
+        url: 'https://www.360cc.org/podcasts',
+        label: 'Watch Podcasts ↗',
+        type: 'orange'
+      },
+      luminaries: {
+        eyebrow: 'Flagship Edition',
+        title: 'Limitless Luminaries — Voices of Vision',
+        body: 'Flagship digital publication spotlighting global luminaries, entrepreneurs, and changemakers shaping the future across business, arts, and society.',
+        meta: 'Featured Cover: The Power of Perspective.',
+        url: 'https://www.360cc.org/Ebook',
+        label: 'Browse E-Book Library ↗',
+        type: 'orange'
+      },
+      minnal: {
+        eyebrow: 'Global Media Partner',
+        title: 'Minnal Parithi Media',
+        body: "South India's global weekly media platform and worldwide broadcast amplifying 360CC articles, culture, and community journalism.",
+        meta: 'Portal: www.minnalparithi.com • Digital Expansion since 2021.',
+        url: 'https://www.minnalparithi.com/weekly-magazines-blogs/categories/360cc',
+        label: 'Visit Minnal Parithi ↗',
+        type: 'orange'
+      },
+      feathers: {
+        eyebrow: 'Community Anthology',
+        title: "Feathers — Women's Creative Connect",
+        body: 'Dedicated anthology celebrating women entrepreneurs, creative leaders, and collaborative stories across the 360CC & WBC ecosystem.',
+        meta: 'Partnered with Women’s Business Circle (Dubai, UAE).',
+        url: 'https://online.fliphtml5.com/gxbxm/onhq/',
+        label: 'Open WBC Brochure ↗',
+        type: 'orange'
+      },
+      partners: {
+        eyebrow: 'Ecosystem Network',
+        title: 'Strategic Partners',
+        body: "Building bridges between business, education, and media alongside Women's Business Circle (Premium Partner), AVG Graphics (Design Partner), and Minnal Parithi (Technology Partner).",
+        meta: 'Hubs: Chennai, Tamil Nadu & Dubai, UAE.',
+        url: 'https://www.360cc.org/Partners',
+        label: 'Meet Our Partners ↗',
+        type: 'orange'
+      }
+    };
+
+    let currentItemIndex = 0;
+
+    function openShowcaseModal(index) {
+      currentItemIndex = index;
+      renderModalItem();
+      document.getElementById('showcase-modal').classList.remove('hidden');
+    }
+
+    function renderModalItem() {
+      const item = galleryItems[currentItemIndex];
+      document.getElementById('showcase-modal-img').src = item.src;
+      document.getElementById('showcase-modal-caption').textContent = item.caption;
+      document.getElementById('showcase-modal-counter').textContent = `${currentItemIndex + 1} / ${galleryItems.length}`;
+
+      const titleEl = document.getElementById('showcase-modal-title');
+      const counterEl = document.getElementById('showcase-modal-counter');
+      const actionEl = document.getElementById('showcase-modal-action');
+
+      titleEl.textContent = item.title;
+      if (item.type === 'orange') {
+        titleEl.className = 'text-xs font-mono text-ll-orange font-bold uppercase tracking-wider';
+        counterEl.className = 'text-ll-orange font-bold';
+        actionEl.className = 'mt-2 inline-flex items-center px-3 py-1 rounded-full bg-ll-orange/20 border border-ll-orange/50 text-orange-300 hover:bg-ll-orange/30 font-mono text-[10px] font-bold transition-all';
+      } else {
+        titleEl.className = 'text-xs font-mono text-ll-cyan font-bold uppercase tracking-wider';
+        counterEl.className = 'text-ll-cyan font-bold';
+        actionEl.className = 'mt-2 inline-flex items-center px-3 py-1 rounded-full bg-ll-cyan/15 border border-ll-cyan/50 text-ll-cyan hover:bg-ll-cyan/25 font-mono text-[10px] font-bold transition-all';
+      }
+
+      if (item.actionUrl) {
+        actionEl.href = item.actionUrl;
+        actionEl.textContent = item.actionLabel;
+        actionEl.classList.remove('hidden');
+      } else {
+        actionEl.classList.add('hidden');
+      }
+    }
+
+    function nextShowcaseItem() {
+      currentItemIndex = (currentItemIndex + 1) % galleryItems.length;
+      renderModalItem();
+    }
+
+    function prevShowcaseItem() {
+      currentItemIndex = (currentItemIndex - 1 + galleryItems.length) % galleryItems.length;
+      renderModalItem();
+    }
+
+    function closeShowcaseModal() {
+      document.getElementById('showcase-modal').classList.add('hidden');
+    }
+
+    // Topic Detail Modal
+    function openTopicModal(key) {
+      const info = topicDetails[key];
+      if (!info) return;
+
+      const card = document.getElementById('topic-modal-card');
+      const eyebrow = document.getElementById('topic-modal-eyebrow');
+      const link = document.getElementById('topic-modal-link');
+
+      eyebrow.textContent = info.eyebrow;
+      document.getElementById('topic-modal-title').textContent = info.title;
+      document.getElementById('topic-modal-body').textContent = info.body;
+      document.getElementById('topic-modal-meta').textContent = info.meta;
+      link.href = info.url;
+      link.textContent = info.label;
+
+      if (info.type === 'orange') {
+        card.className = 'modal-animate relative max-w-md w-full bg-ll-card border border-ll-orange/60 rounded-2xl p-4 sm:p-5 shadow-2xl';
+        eyebrow.className = 'text-[10px] font-mono font-bold uppercase tracking-widest text-ll-orange';
+        link.className = 'px-3.5 py-2 rounded-lg bg-ll-orange/20 hover:bg-ll-orange/30 border border-ll-orange/50 text-orange-300 font-mono text-xs font-bold transition-all';
+      } else {
+        card.className = 'modal-animate relative max-w-md w-full bg-ll-card border border-ll-cyan/60 rounded-2xl p-4 sm:p-5 shadow-2xl';
+        eyebrow.className = 'text-[10px] font-mono font-bold uppercase tracking-widest text-ll-cyan';
+        link.className = 'px-3.5 py-2 rounded-lg bg-ll-cyan/15 hover:bg-ll-cyan/25 border border-ll-cyan/50 text-ll-cyan font-mono text-xs font-bold transition-all';
+      }
+
+      document.getElementById('topic-modal').classList.remove('hidden');
+    }
+
+    function closeTopicModal() {
+      document.getElementById('topic-modal').classList.add('hidden');
+    }
+
+    // Impact Modal
+    function toggleImpactModal() {
+      document.getElementById('impact-modal').classList.toggle('hidden');
+    }
+
+    function closeImpactModal() {
+      document.getElementById('impact-modal').classList.add('hidden');
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeShowcaseModal();
+        closeImpactModal();
+        closeTopicModal();
+      }
+      if (!document.getElementById('showcase-modal').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') nextShowcaseItem();
+        if (e.key === 'ArrowLeft') prevShowcaseItem();
+      }
+    });
+
+    // Kiosk Fullscreen Mode Toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+  </script>
+
+</body>
+</html>
