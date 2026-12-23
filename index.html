@@ -64,37 +64,104 @@
     }
 
     .topic-item {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
+      position: relative;
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.055) 0%, rgba(10, 14, 22, 0.65) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 3px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 6px 10px 6px 9px;
+      font-size: 11.5px;
       font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       width: 100%;
-      min-height: 28px;
-      line-height: 1.15;
-      transition: all 0.15s ease;
+      min-height: 36px;
+      line-height: 1.2;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       cursor: pointer;
       text-align: left;
+      overflow: hidden;
+    }
+
+    .topic-item .topic-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10.5px;
+      line-height: 1;
+      transition: transform 0.18s ease;
+    }
+
+    .topic-item .topic-chevron {
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0.45;
+      transition: transform 0.18s ease, opacity 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
     }
 
     .topic-item:hover {
-      background: rgba(0, 0, 0, 0.45);
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: translateY(-1px);
+      transform: translateX(2px);
+    }
+
+    .topic-item:hover .topic-icon {
+      transform: scale(1.08);
+    }
+
+    .topic-item:hover .topic-chevron {
+      transform: translateX(2px);
+      opacity: 1;
+    }
+
+    .topic-item-cyan {
+      border-left-color: rgba(0, 240, 255, 0.75);
+      background: linear-gradient(120deg, rgba(0, 240, 255, 0.08) 0%, rgba(12, 16, 24, 0.72) 72%);
+    }
+
+    .topic-item-cyan .topic-icon {
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: #67f5ff;
     }
 
     .topic-item-cyan:hover {
-      border-color: rgba(0, 240, 255, 0.65);
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.18);
+      background: linear-gradient(120deg, rgba(0, 240, 255, 0.17) 0%, rgba(14, 20, 30, 0.85) 85%);
+      border-color: rgba(0, 240, 255, 0.55);
+      border-left-color: #00f0ff;
+      box-shadow: 0 4px 14px rgba(0, 240, 255, 0.16);
+    }
+
+    .topic-item-cyan:hover .topic-chevron {
+      color: #00f0ff;
+    }
+
+    .topic-item-orange {
+      border-left-color: rgba(255, 140, 66, 0.85);
+      background: linear-gradient(120deg, rgba(255, 92, 40, 0.1) 0%, rgba(18, 16, 22, 0.75) 72%);
+    }
+
+    .topic-item-orange .topic-icon {
+      background: linear-gradient(135deg, rgba(245, 184, 65, 0.2), rgba(255, 92, 40, 0.22));
+      border: 1px solid rgba(255, 146, 84, 0.4);
+      color: #fcd34d;
     }
 
     .topic-item-orange:hover {
-      border-color: rgba(255, 92, 40, 0.65);
-      box-shadow: 0 0 10px rgba(255, 92, 40, 0.18);
+      background: linear-gradient(120deg, rgba(255, 92, 40, 0.2) 0%, rgba(245, 184, 65, 0.12) 100%);
+      border-color: rgba(255, 146, 84, 0.6);
+      border-left-color: #f5b841;
+      box-shadow: 0 4px 14px rgba(255, 92, 40, 0.2);
+    }
+
+    .topic-item-orange:hover .topic-chevron {
+      color: #f5b841;
     }
 
     /* True 16:9 Cinema Rectangle Video Box */
@@ -405,11 +472,245 @@
       transform: translateY(-1px) scale(0.99);
     }
 
+    /* Animated Partner & Sponsorship Showcase */
+    @keyframes tierSpotlight {
+      0%, 18%, 100% {
+        transform: translateY(0);
+        filter: brightness(1);
+      }
+      8% {
+        transform: translateY(-4px);
+        filter: brightness(1.12);
+      }
+    }
+
+    @keyframes tierSheen {
+      0%, 24% { transform: translateX(-160%) skewX(-18deg); }
+      14% { transform: translateX(260%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
+    }
+
+    @keyframes goldFloat {
+      0%, 100% {
+        box-shadow: 0 10px 26px -6px rgba(245, 184, 65, 0.34), 0 0 18px rgba(245, 184, 65, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      50% {
+        box-shadow: 0 16px 34px -6px rgba(245, 184, 65, 0.56), 0 0 28px rgba(255, 92, 40, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      }
+    }
+
+    @keyframes orbDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -12px) scale(1.12); }
+    }
+
+    @keyframes ctaGradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes meterFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes pricePop {
+      0% { opacity: 0.4; transform: translateY(4px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .tier-showcase-shell {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(10, 15, 26, 0.94) 0%, rgba(16, 20, 30, 0.96) 52%, rgba(22, 16, 20, 0.94) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 30px rgba(0, 0, 0, 0.38);
+    }
+
+    .tier-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(46px);
+      pointer-events: none;
+      opacity: 0.24;
+      animation: orbDrift 8s ease-in-out infinite;
+    }
+
+    .tier-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 12px;
+      padding: 12px 11px;
+      text-decoration: none;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      animation: tierSpotlight 9s ease-in-out infinite;
+    }
+
+    .tier-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      transform: translateX(-160%) skewX(-18deg);
+      pointer-events: none;
+      animation: tierSheen 9s ease-in-out infinite;
+    }
+
+    .tier-card:hover {
+      transform: translateY(-6px) scale(1.02) !important;
+      z-index: 10;
+    }
+
+    .tier-card-cyan {
+      background: linear-gradient(165deg, rgba(0, 240, 255, 0.13) 0%, rgba(12, 18, 28, 0.96) 52%, rgba(8, 12, 20, 0.98) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(0, 240, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      animation-delay: 0s;
+    }
+    .tier-card-cyan::before { animation-delay: 0s; }
+    .tier-card-cyan:hover {
+      border-color: #00f0ff;
+      box-shadow: 0 14px 28px -6px rgba(0, 240, 255, 0.45), 0 0 18px rgba(0, 240, 255, 0.25);
+    }
+
+    .tier-card-orange {
+      background: linear-gradient(165deg, rgba(255, 92, 40, 0.16) 0%, rgba(20, 15, 22, 0.96) 52%, rgba(12, 10, 18, 0.98) 100%);
+      border: 1px solid rgba(255, 130, 72, 0.52);
+      box-shadow: 0 8px 20px -6px rgba(255, 92, 40, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      animation-delay: 3s;
+    }
+    .tier-card-orange::before { animation-delay: 3s; }
+    .tier-card-orange:hover {
+      border-color: #ff8c42;
+      box-shadow: 0 14px 28px -6px rgba(255, 92, 40, 0.5), 0 0 18px rgba(255, 140, 66, 0.28);
+    }
+
+    .tier-card-gold {
+      background: linear-gradient(165deg, rgba(245, 184, 65, 0.26) 0%, rgba(28, 20, 12, 0.96) 50%, rgba(16, 12, 10, 0.98) 100%);
+      border: 1.5px solid rgba(245, 184, 65, 0.85);
+      animation: tierSpotlight 9s ease-in-out infinite 6s, goldFloat 3.6s ease-in-out infinite;
+    }
+    .tier-card-gold::before { animation-delay: 6s; }
+    .tier-card-gold:hover {
+      border-color: #fde047;
+      box-shadow: 0 18px 36px -6px rgba(245, 184, 65, 0.65), 0 0 26px rgba(253, 224, 71, 0.35);
+    }
+
+    .tier-meter-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .tier-meter-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transform-origin: left center;
+      animation: meterFill 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .price-pop {
+      animation: pricePop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .currency-tab {
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-size: 9px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .currency-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .currency-tab.active {
+      color: #020617;
+      background: linear-gradient(90deg, #67f5ff, #fde047);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+    }
+
+    .register-cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #00f0ff, #f5b841, #ff5c28, #00f0ff);
+      background-size: 260% 100%;
+      animation: ctaGradientFlow 5.5s linear infinite;
+      color: #090d16;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 8px 24px -4px rgba(0, 240, 255, 0.45), 0 0 18px rgba(245, 184, 65, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .register-cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(-160%) skewX(-20deg);
+      animation: btnShine 3.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .register-cta-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 12px 30px -4px rgba(245, 184, 65, 0.58), 0 0 24px rgba(0, 240, 255, 0.4);
+    }
+
+    .register-cta-btn:hover .cta-arrow {
+      transform: translate(3px, -2px);
+    }
+
+    .register-cta-btn .cta-arrow {
+      transition: transform 0.2s ease;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .featured-cover-link,
       .shiny-cover-btn::before,
       .shiny-book-tile-btn::before,
-      .animate-star-pulse {
+      .animate-star-pulse,
+      .tier-orb,
+      .tier-card,
+      .tier-card::before,
+      .tier-card-gold,
+      .tier-meter-fill,
+      .price-pop,
+      .register-cta-btn,
+      .register-cta-btn::before {
         animation: none;
       }
     }
@@ -488,13 +789,13 @@
   <!-- ==================================================================== -->
   <!-- MAIN VIEWPORT: 360CC MANDRAM & IMPACT (LEFT) | MEDIA & E-BOOKS (RIGHT)-->
   <!-- ==================================================================== -->
-  <main class="grid grid-cols-1 lg:grid-cols-2 gap-2.5 max-w-7xl mx-auto w-full flex-1">
+  <main class="grid grid-cols-1 lg:grid-cols-2 lg:items-start gap-2.5 max-w-7xl mx-auto w-full flex-1">
 
     <!-- ============================================================ -->
     <!-- LEFT SIDE: 360CC MANDRAM & IMPACT (CYAN)                     -->
-    <!-- FLOW: 1. 6 TOPICS -> 2. 16:9 VIDEO -> 3. 3 BOOKS -> 4. STATS -->
+    <!-- FLOW: 1. VIDEO -> 2. 3 BOOKS -> 3. 6 PILLARS -> 4. STATS     -->
     <!-- ============================================================ -->
-    <section class="bg-ll-card border border-ll-cyan/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-between gap-2">
+    <section class="bg-ll-card border border-ll-cyan/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-between gap-2.5">
 
       <!-- Section Title -->
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/10 shrink-0">
@@ -507,41 +808,14 @@
         <span class="text-[9.5px] font-mono text-ll-cyan/90 font-semibold hidden sm:inline">Est. 2012</span>
       </div>
 
-      <!-- 1. FIRST: 6 CORE PILLARS (CLICKABLE FOR DETAILS) -->
-      <div class="grid grid-cols-2 gap-1 shrink-0">
-        <button type="button" onclick="openTopicModal('restoration')" class="topic-item topic-item-cyan">
-          <span class="font-mono text-[9px] font-bold text-sky-400 bg-sky-500/20 px-1 rounded shrink-0">01</span>
-          <span class="text-white leading-tight truncate">Restoration &amp; Heritage</span>
-        </button>
-        <button type="button" onclick="openTopicModal('education')" class="topic-item topic-item-cyan">
-          <span class="font-mono text-[9px] font-bold text-emerald-400 bg-emerald-500/20 px-1 rounded shrink-0">02</span>
-          <span class="text-white leading-tight truncate">Education &amp; Skills</span>
-        </button>
-        <button type="button" onclick="openTopicModal('city-farming')" class="topic-item topic-item-cyan">
-          <span class="font-mono text-[9px] font-bold text-amber-400 bg-amber-500/20 px-1 rounded shrink-0">03</span>
-          <span class="text-white leading-tight truncate">City Farming</span>
-        </button>
-        <button type="button" onclick="openTopicModal('medical')" class="topic-item topic-item-cyan">
-          <span class="font-mono text-[9px] font-bold text-blue-400 bg-blue-500/20 px-1 rounded shrink-0">04</span>
-          <span class="text-white leading-tight truncate">Medical &amp; Healthcare</span>
-        </button>
-        <button type="button" onclick="openTopicModal('comradeship')" class="topic-item topic-item-cyan">
-          <span class="font-mono text-[9px] font-bold text-emerald-400 bg-emerald-500/20 px-1 rounded shrink-0">05</span>
-          <span class="text-white leading-tight truncate">Unity Beyond Bias</span>
-        </button>
-        <button type="button" onclick="openTopicModal('bylaws')" class="topic-item topic-item-cyan">
-          <span class="font-mono text-[9px] font-bold text-amber-400 bg-amber-500/20 px-1 rounded shrink-0">06</span>
-          <span class="text-white leading-tight truncate">Members By-Laws</span>
-        </button>
-      </div>
-
-      <!-- 2. NEXT: 16:9 CINEMA VIDEO (MOVED FROM RIGHT PANEL) -->
+      <!-- 1. TOP: 16:9 CINEMA VIDEO -->
       <div class="w-full flex flex-col items-center justify-center shrink-0">
         <div class="video-rectangle-box border border-ll-cyan/50">
           <iframe
             id="impact-video"
             src="https://www.youtube-nocookie.com/embed/3zR7GXLtcik?rel=0&modestbranding=1&playsinline=1"
             title="Voice of Vision 05 — Rizwan Adatia (COGEF Group &amp; Vision Exports)"
+            referrerpolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen>
           </iframe>
@@ -555,7 +829,7 @@
         </div>
       </div>
 
-      <!-- 3. THREE BOOKS PODIUM BELOW THE VIDEO: SHINY BUTTON | HERO HIGHLIGHTED BOOK | SHINY BUTTON -->
+      <!-- 2. THREE BOOKS PODIUM BELOW THE VIDEO: SHINY BUTTON | HERO HIGHLIGHTED BOOK | SHINY BUTTON -->
       <div class="w-full max-w-[460px] mx-auto bg-black/40 border border-white/10 rounded-xl p-2 shrink-0">
         <div class="flex items-center justify-between px-1 pb-1.5">
           <span class="text-[8.5px] font-mono uppercase tracking-widest text-amber-300 font-bold">Featured E-Books &amp; Magazines</span>
@@ -581,23 +855,25 @@
           </button>
 
           <!-- Middle Book (BIGGER & HIGHLIGHTED): Limitless Luminaries Issue 04 -> Direct Hyperlink -->
-          <a href="https://www.360cc.org/Ebook"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="featured-cover-link group ring-2 ring-amber-400/50"
-             title="Limitless Luminaries - Unleash the Power of Human Potential (Open E-Book Library)">
-            <span class="absolute top-1.5 left-1.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-500 text-slate-950 font-mono text-[7px] sm:text-[7.5px] font-black uppercase tracking-wider shadow-lg border border-yellow-100">
+          <div class="flex flex-col items-center gap-1">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-500 text-slate-950 font-mono text-[7px] font-black uppercase tracking-wider shadow border border-yellow-100 leading-none">
               &#9733; Featured &bull; Issue 04
             </span>
-            <img src="assets/limitless-luminaries-issue04.png" alt="Limitless Luminaries — A Force for Good featuring Suba Umathevan" loading="eager">
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-2 pt-5 pb-1.5 flex items-center justify-between gap-1">
-              <div class="flex flex-col leading-tight min-w-0">
-                <span class="text-[8.5px] sm:text-[9px] font-display font-extrabold text-amber-300 truncate">Limitless Luminaries</span>
-                <span class="text-[6.5px] sm:text-[7px] font-mono text-slate-200 truncate">Suba Umathevan</span>
-              </div>
-              <span class="text-[7px] font-mono font-black text-slate-950 bg-gradient-to-r from-amber-300 to-orange-400 px-1.5 py-0.5 rounded shrink-0 shadow group-hover:from-yellow-200 group-hover:to-amber-400 transition-colors">Open &nearr;</span>
-            </div>
-          </a>
+            <a href="https://www.360cc.org/Ebook"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="featured-cover-link group ring-2 ring-amber-400/50"
+               title="Limitless Luminaries - Unleash the Power of Human Potential (Open E-Book Library)">
+              <img src="assets/limitless-luminaries-issue04.png" alt="Limitless Luminaries — A Force for Good featuring Suba Umathevan" loading="eager">
+            </a>
+            <a href="https://www.360cc.org/Ebook"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-1 px-2 py-0.5 rounded-md bg-gradient-to-r from-amber-400 to-orange-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-mono text-[7.5px] font-black uppercase tracking-wider shadow transition-colors">
+              <span>Open E-Book</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
 
           <!-- Right Button: Feathers Anthology -->
           <button type="button"
@@ -619,56 +895,47 @@
         </div>
       </div>
 
-      <!-- 4. METRICS & STRATEGIC PARTNERS -->
-      <div class="bg-black/40 border border-white/10 rounded-lg p-1.5 flex flex-col gap-1.5 shrink-0">
-
-        <!-- Compact Verified 360CC Impact Stats Row -->
-        <div class="grid grid-cols-4 gap-1 font-mono text-center">
-          <div class="bg-white/5 border border-white/10 rounded px-1 py-1">
-            <div class="text-[11px] sm:text-xs font-extrabold text-ll-cyan leading-none">50K+</div>
-            <div class="text-[8px] text-slate-300 uppercase tracking-wide mt-0.5 leading-none">Lives</div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded px-1 py-1">
-            <div class="text-[11px] sm:text-xs font-extrabold text-emerald-400 leading-none">200+</div>
-            <div class="text-[8px] text-slate-300 uppercase tracking-wide mt-0.5 leading-none">Heritage</div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded px-1 py-1">
-            <div class="text-[11px] sm:text-xs font-extrabold text-amber-400 leading-none">300+</div>
-            <div class="text-[8px] text-slate-300 uppercase tracking-wide mt-0.5 leading-none">City Farms</div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded px-1 py-1">
-            <div class="text-[11px] sm:text-xs font-extrabold text-white leading-none">10+ Yrs</div>
-            <div class="text-[8px] text-slate-300 uppercase tracking-wide mt-0.5 leading-none">Service</div>
-          </div>
-        </div>
-
-        <!-- Official Strategic Partners Strip -->
-        <div class="flex items-center justify-between gap-2 bg-white/5 border border-white/10 rounded px-2 py-1">
-          <span class="text-[8.5px] font-mono uppercase tracking-wider text-slate-400 font-bold shrink-0">Partners:</span>
-          <div class="flex items-center justify-end gap-2.5 sm:gap-3 flex-wrap">
-            <a href="https://womensbusinesscircle.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:opacity-100 opacity-90 transition-opacity" title="Women's Business Circle — Premium Partner">
-              <img src="assets/wbc-logo.png" alt="Women's Business Circle" class="h-5 w-5 object-contain rounded-sm bg-white/90 p-0.5">
-              <span class="text-[9px] font-mono font-bold text-slate-200 hidden sm:inline">WBC</span>
-            </a>
-            <a href="https://avg.graphics" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:opacity-100 opacity-90 transition-opacity" title="AVG Graphics — Design Partner">
-              <img src="assets/avg-logo.png" alt="AVG Graphics" class="h-5 w-5 object-contain rounded-sm bg-white/90 p-0.5">
-              <span class="text-[9px] font-mono font-bold text-slate-200 hidden sm:inline">AVG Graphics</span>
-            </a>
-            <a href="https://minnalparithi.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 hover:opacity-100 opacity-90 transition-opacity" title="Minnal Parithi — Technology &amp; Media Partner">
-              <img src="assets/minnal-logo.png" alt="Minnal Parithi" class="h-5 w-5 object-contain rounded-sm bg-white/90 p-0.5">
-              <span class="text-[9px] font-mono font-bold text-slate-200 hidden sm:inline">Minnal Parithi</span>
-            </a>
-          </div>
-        </div>
+      <!-- 3. 6 CORE PILLARS (RESTYLED ACCENT-RAIL CARDS) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 shrink-0">
+        <button type="button" onclick="openTopicModal('restoration')" class="topic-item topic-item-cyan">
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Restoration &amp; Heritage</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+        <button type="button" onclick="openTopicModal('education')" class="topic-item topic-item-cyan">
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Education &amp; Skills</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+        <button type="button" onclick="openTopicModal('city-farming')" class="topic-item topic-item-cyan">
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">City Farming</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+        <button type="button" onclick="openTopicModal('medical')" class="topic-item topic-item-cyan">
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Medical &amp; Healthcare</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+        <button type="button" onclick="openTopicModal('comradeship')" class="topic-item topic-item-cyan">
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Unity Beyond Bias</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
+        <button type="button" onclick="openTopicModal('bylaws')" class="topic-item topic-item-cyan">
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Members By-Laws</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
+        </button>
       </div>
 
     </section>
 
     <!-- ============================================================ -->
     <!-- RIGHT SIDE: VOICES OF VISION & MEDIA (ORANGE)                -->
-    <!-- FLOW: 1. 6 TOPICS -> 2. E-BOOK + TIERS + COMPANION BUTTONS   -->
+    <!-- FLOW: 1. 6 TOPICS -> 2. ANIMATED PARTNER & SPONSOR TIERS     -->
     <!-- ============================================================ -->
-    <section class="bg-ll-card border border-ll-orange/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-between gap-2">
+    <section class="bg-ll-card border border-ll-orange/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-start gap-2.5">
 
       <!-- Section Title -->
       <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/10 shrink-0">
@@ -681,129 +948,224 @@
         <a href="https://www.360cc.org/Ebook" target="_blank" rel="noopener noreferrer" class="text-[9.5px] font-mono text-ll-orange hover:underline font-semibold hidden sm:inline">Read E-Book &nearr;</a>
       </div>
 
-      <!-- 1. FIRST: 6 PODCASTS, E-BOOKS & MEDIA TOPICS (CLICKABLE FOR DETAILS) -->
-      <div class="grid grid-cols-2 gap-1 shrink-0">
+      <!-- 1. 6 PODCASTS, E-BOOKS & MEDIA TOPICS (RESTYLED ACCENT-RAIL CARDS) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 shrink-0">
         <button type="button" onclick="openTopicModal('podcasts')" class="topic-item topic-item-orange">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
-          <span class="text-white font-serifTitle leading-tight truncate">Video Podcasts</span>
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Video Podcasts</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
         <button type="button" onclick="openTopicModal('ebooks')" class="topic-item topic-item-orange">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
-          <span class="text-white font-serifTitle leading-tight truncate">Digital E-Books</span>
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Digital E-Books</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
         <button type="button" onclick="openTopicModal('global-podcasts')" class="topic-item topic-item-orange">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
-          <span class="text-white font-serifTitle leading-tight truncate">Global Media Podcasts</span>
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Global Media Podcasts</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
         <button type="button" onclick="openTopicModal('voice-of-vision')" class="topic-item topic-item-orange">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
-          <span class="text-white font-serifTitle leading-tight truncate">Voice of Vision Series</span>
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Voice of Vision Series</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
         <button type="button" onclick="openTopicModal('flipbooks')" class="topic-item topic-item-orange">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
-          <span class="text-white font-serifTitle leading-tight truncate">Interactive Flipbooks</span>
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Interactive Flipbooks</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
         <button type="button" onclick="openTopicModal('stories')" class="topic-item topic-item-orange">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#e2583e] shrink-0"></span>
-          <span class="text-white font-serifTitle leading-tight truncate">Leader Profiles &amp; Stories</span>
+          <span class="topic-icon" aria-hidden="true"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <span class="text-slate-100 leading-tight truncate">Leader Profiles &amp; Stories</span>
+          <span class="topic-chevron" aria-hidden="true">&rsaquo;</span>
         </button>
       </div>
 
-      <!-- 2. LIMITLESS LUMINARIES HIGHLIGHT + PARTNER & SPONSORSHIP TIERS -->
-      <div class="bg-black/40 border border-white/10 rounded-lg p-3 flex flex-col justify-center gap-3 flex-1">
+      <!-- 2. ANIMATED PARTNER & SPONSORSHIP TIERS SHOWCASE (https://www.360cc.org/Partners) -->
+      <div class="tier-showcase-shell p-3 sm:p-3.5 flex flex-col gap-3 shrink-0">
+        <!-- Ambient glowing backdrop orbs -->
+        <div class="tier-orb w-44 h-44 bg-ll-cyan -top-16 -left-16"></div>
+        <div class="tier-orb w-48 h-48 bg-amber-400 -bottom-20 -right-12" style="animation-delay: -3.5s;"></div>
 
-        <!-- Highlight Title Card Linking to 360cc.org/Ebook -->
-        <div class="rounded-lg bg-gradient-to-br from-amber-500/15 via-ll-orange/10 to-black/40 border border-amber-400/45 p-3 flex flex-col gap-2">
-          <div class="flex items-center justify-between gap-1">
-            <span class="inline-flex items-center gap-1.5 text-[9px] font-mono font-extrabold uppercase tracking-widest text-amber-300">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-              Latest E-Book Edition &bull; Issue 04
-            </span>
-            <span class="text-[8.5px] font-mono text-slate-300 bg-white/10 px-1.5 py-0.5 rounded">Nov–Dec 2026</span>
-          </div>
-          <a href="https://www.360cc.org/Ebook"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="text-sm sm:text-[15px] font-display font-extrabold leading-snug text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-orange-300 hover:underline decoration-amber-300/80">
-            Limitless Luminaries - Unleash the Power of Human Potential &nearr;
-          </a>
-          <p class="text-[11px] text-slate-300 leading-relaxed font-sans">
-            <strong class="text-white">A Force for Good</strong> — Suba Umathevan (Founder of Suba Advisory). Explore all three featured books below the video on the left, or open the official hubs directly here.
-          </p>
-          <div class="flex flex-wrap items-center gap-2 pt-0.5">
-            <a href="https://www.360cc.org/Ebook"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-mono text-[10px] font-extrabold shadow-sm transition-all">
-              <span>Open E-Book Hub</span>
-              <span>&nearr;</span>
-            </a>
-            <a href="https://online.fliphtml5.com/gxbxm/hkuv/"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-slate-100 font-mono text-[10px] font-bold transition-all">
-              <span>Read Flipbook</span>
-              <span>&nearr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- PARTNERSHIP & SPONSORSHIP TIERS CARD (https://www.360cc.org/Partners) -->
-        <div class="rounded-lg bg-gradient-to-br from-ll-cyan/12 via-slate-900/90 to-amber-500/12 border border-ll-cyan/45 p-3 flex flex-col gap-2.5 shadow-md">
-          <div class="flex items-center justify-between gap-2">
+        <!-- Header + Currency Switcher -->
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-white/10">
+          <div class="flex flex-col gap-0.5 min-w-0">
             <span class="inline-flex items-center gap-1.5 text-[9px] font-mono font-extrabold uppercase tracking-widest text-ll-cyan">
               <span class="w-1.5 h-1.5 rounded-full bg-ll-cyan animate-pulse"></span>
-              Partner &amp; Sponsorship Tiers
+              360CC Global Alliance &bull; Per Year
             </span>
-            <span class="text-[8px] font-mono font-bold text-amber-300 bg-amber-400/15 border border-amber-400/35 px-1.5 py-0.5 rounded uppercase">Per Year</span>
+            <h3 class="text-base sm:text-lg font-display font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-amber-200 leading-tight">
+              Partner &amp; Sponsorship Tiers
+            </h3>
+            <p class="text-[10.5px] text-slate-300 font-sans leading-snug">
+              Powering Limitless Luminaries across India, UAE &amp; global communities.
+            </p>
           </div>
 
-          <!-- 3 TIER CARDS: INR + USD + AED -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
-            <!-- Tier 1: Partner Link -->
-            <div class="bg-black/45 border border-white/15 hover:border-ll-cyan/60 rounded-lg p-2 flex flex-col justify-between transition-colors">
-              <div class="text-[8.5px] font-bold uppercase tracking-wider text-ll-cyan leading-tight">Partner Link</div>
-              <div class="text-sm font-extrabold text-white mt-1 leading-none">&#8377;3,600<span class="text-[8.5px] font-semibold text-slate-400">/yr</span></div>
-              <div class="mt-1.5 pt-1 border-t border-white/10 flex flex-col gap-0.5 text-[8.5px] text-slate-300 leading-tight">
-                <span>&#8776; <strong class="text-emerald-300">&#36;39</strong> USD</span>
-                <span>&#8776; <strong class="text-amber-300">143</strong> AED</span>
-              </div>
-            </div>
-
-            <!-- Tier 2: Helmsman Sponsor -->
-            <div class="bg-black/45 border border-ll-orange/45 hover:border-ll-orange/80 rounded-lg p-2 flex flex-col justify-between transition-colors">
-              <div class="text-[8.5px] font-bold uppercase tracking-wider text-orange-300 leading-tight">Helmsman Sponsor</div>
-              <div class="text-sm font-extrabold text-white mt-1 leading-none">&#8377;36,000<span class="text-[8.5px] font-semibold text-slate-400">/yr</span></div>
-              <div class="mt-1.5 pt-1 border-t border-white/10 flex flex-col gap-0.5 text-[8.5px] text-slate-300 leading-tight">
-                <span>&#8776; <strong class="text-emerald-300">&#36;390</strong> USD</span>
-                <span>&#8776; <strong class="text-amber-300">1,427</strong> AED</span>
-              </div>
-            </div>
-
-            <!-- Tier 3: Statesman Sponsor -->
-            <div class="bg-gradient-to-br from-amber-500/20 to-black/55 border border-amber-400/70 hover:border-amber-300 rounded-lg p-2 flex flex-col justify-between shadow-[0_0_12px_rgba(245,184,65,0.18)] transition-colors">
-              <div class="text-[8.5px] font-extrabold uppercase tracking-wider text-amber-300 leading-tight">&#9733; Statesman Sponsor</div>
-              <div class="text-sm font-extrabold text-amber-200 mt-1 leading-none">&#8377;3,60,000<span class="text-[8.5px] font-semibold text-slate-300">/yr</span></div>
-              <div class="mt-1.5 pt-1 border-t border-amber-400/25 flex flex-col gap-0.5 text-[8.5px] text-slate-200 leading-tight">
-                <span>&#8776; <strong class="text-emerald-300">&#36;3,895</strong> USD</span>
-                <span>&#8776; <strong class="text-amber-300">14,269</strong> AED</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Register Now CTA Button -->
-          <div class="pt-0.5">
-            <a href="https://www.360cc.org/Partners"
-               target="_blank"
-               rel="noopener noreferrer"
-               title="Register Now on 360CC Partners Portal"
-               class="shiny-cover-btn shiny-btn-cyan no-underline justify-center px-4 py-2">
-              <span class="text-[11px] font-mono font-black uppercase tracking-wider text-white relative z-10 whitespace-nowrap">Register Now</span>
-              <span class="btn-arrow text-xs font-mono font-black text-ll-cyan relative z-10">&nearr;</span>
-            </a>
+          <!-- Interactive Currency Switcher -->
+          <div class="inline-flex items-center gap-0.5 bg-black/55 border border-white/15 rounded-full p-1 self-start sm:self-center shrink-0" role="tablist" aria-label="Switch currency display">
+            <button type="button" class="currency-tab active" data-currency="ALL" onclick="setTierCurrency('ALL')">ALL</button>
+            <button type="button" class="currency-tab" data-currency="INR" onclick="setTierCurrency('INR')">INR &#8377;</button>
+            <button type="button" class="currency-tab" data-currency="USD" onclick="setTierCurrency('USD')">USD &#36;</button>
+            <button type="button" class="currency-tab" data-currency="AED" onclick="setTierCurrency('AED')">AED</button>
           </div>
         </div>
 
+        <!-- 3 COMPACT, ANIMATED VERTICAL TIER CARDS (NATURAL HEIGHT — NO DEAD SPACE) -->
+        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-stretch">
+
+          <!-- Tier 1: Partner Link -->
+          <a href="https://www.360cc.org/Partners"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tier-card tier-card-cyan group"
+             title="Register as Partner Link — ₹3,600 / year">
+            <div class="flex flex-col gap-2 relative z-10">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-8 h-8 rounded-full bg-ll-cyan/15 border border-ll-cyan/45 text-ll-cyan inline-flex items-center justify-center shadow-sm">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </span>
+                <span class="text-[7.5px] font-mono font-bold uppercase tracking-wider text-ll-cyan bg-ll-cyan/10 border border-ll-cyan/30 px-1.5 py-0.5 rounded-full">Starter</span>
+              </div>
+
+              <div class="text-[11px] font-display font-extrabold uppercase tracking-wide text-ll-cyan leading-tight">
+                Partner Link
+              </div>
+
+              <div class="flex items-baseline gap-1 font-mono">
+                <span class="tier-main-price text-lg sm:text-[17px] xl:text-[20px] font-extrabold text-white tracking-tight leading-none whitespace-nowrap"
+                      data-inr="3600" data-usd="39" data-aed="143">&#8377;3,600</span>
+                <span class="text-[9px] font-semibold text-slate-400">/yr</span>
+              </div>
+
+              <div class="tier-sub-prices flex flex-wrap items-center gap-1 text-[8.5px] font-mono">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-bold">&#8776; &#36;39 USD</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300 font-bold">&#8776; 143 AED</span>
+              </div>
+
+              <div class="tier-meter-bar mt-0.5">
+                <div class="tier-meter-fill bg-gradient-to-r from-cyan-400 to-sky-300" style="width: 28%;"></div>
+              </div>
+
+              <ul class="flex flex-col gap-1.5 mt-1 text-[10px] text-slate-200 font-sans leading-tight">
+                <li class="flex items-center gap-1.5"><span class="text-ll-cyan font-black">&#10003;</span><span>Partner Directory Listing</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-ll-cyan font-black">&#10003;</span><span>Community Network Access</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-ll-cyan font-black">&#10003;</span><span>Official Digital Badge</span></li>
+              </ul>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[9.5px] font-mono font-bold text-ll-cyan relative z-10">
+              <span>Choose Partner</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Tier 2: Helmsman Sponsor -->
+          <a href="https://www.360cc.org/Partners"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tier-card tier-card-orange group"
+             title="Register as Helmsman Sponsor — ₹36,000 / year">
+            <div class="flex flex-col gap-2 relative z-10">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-8 h-8 rounded-full bg-ll-orange/20 border border-orange-400/50 text-orange-300 inline-flex items-center justify-center shadow-sm">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </span>
+                <span class="text-[7.5px] font-mono font-bold uppercase tracking-wider text-orange-300 bg-ll-orange/15 border border-orange-400/35 px-1.5 py-0.5 rounded-full">Growth</span>
+              </div>
+
+              <div class="text-[11px] font-display font-extrabold uppercase tracking-wide text-orange-300 leading-tight">
+                Helmsman Sponsor
+              </div>
+
+              <div class="flex items-baseline gap-1 font-mono">
+                <span class="tier-main-price text-lg sm:text-[17px] xl:text-[20px] font-extrabold text-white tracking-tight leading-none whitespace-nowrap"
+                      data-inr="36000" data-usd="390" data-aed="1427">&#8377;36,000</span>
+                <span class="text-[9px] font-semibold text-slate-400">/yr</span>
+              </div>
+
+              <div class="tier-sub-prices flex flex-wrap items-center gap-1 text-[8.5px] font-mono">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-bold">&#8776; &#36;390 USD</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300 font-bold">&#8776; 1,427 AED</span>
+              </div>
+
+              <div class="tier-meter-bar mt-0.5">
+                <div class="tier-meter-fill bg-gradient-to-r from-orange-500 to-amber-400" style="width: 62%;"></div>
+              </div>
+
+              <ul class="flex flex-col gap-1.5 mt-1 text-[10px] text-slate-200 font-sans leading-tight">
+                <li class="flex items-center gap-1.5"><span class="text-orange-400 font-black">&#10003;</span><span>Featured Brand Spotlight</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-orange-400 font-black">&#10003;</span><span>Podcast &amp; Event Presence</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-orange-400 font-black">&#10003;</span><span>E-Book Co-Branding</span></li>
+              </ul>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[9.5px] font-mono font-bold text-orange-300 relative z-10">
+              <span>Choose Helmsman</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </a>
+
+          <!-- Tier 3: Statesman Sponsor (FLAGSHIP) -->
+          <a href="https://www.360cc.org/Partners"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="tier-card tier-card-gold group"
+             title="Register as Statesman Sponsor — ₹3,60,000 / year">
+            <div class="flex flex-col gap-2 relative z-10">
+              <div class="flex items-center justify-between gap-1">
+                <span class="w-8 h-8 rounded-full bg-amber-400/25 border border-amber-300/70 text-amber-200 inline-flex items-center justify-center shadow-md">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+                </span>
+                <span class="text-[7.5px] font-mono font-black uppercase tracking-wider text-slate-950 bg-gradient-to-r from-amber-300 to-yellow-400 px-1.5 py-0.5 rounded-full shadow-sm">&#9733; Flagship</span>
+              </div>
+
+              <div class="text-[11px] font-display font-extrabold uppercase tracking-wide text-amber-300 leading-tight">
+                Statesman Sponsor
+              </div>
+
+              <div class="flex items-baseline gap-1 font-mono">
+                <span class="tier-main-price text-lg sm:text-[17px] xl:text-[20px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-amber-300 to-orange-300 tracking-tight leading-none whitespace-nowrap"
+                      data-inr="360000" data-usd="3895" data-aed="14269">&#8377;3,60,000</span>
+                <span class="text-[9px] font-semibold text-amber-200/80">/yr</span>
+              </div>
+
+              <div class="tier-sub-prices flex flex-wrap items-center gap-1 text-[8.5px] font-mono">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold">&#8776; &#36;3,895 USD</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-300/45 text-amber-200 font-bold">&#8776; 14,269 AED</span>
+              </div>
+
+              <div class="tier-meter-bar mt-0.5">
+                <div class="tier-meter-fill bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-400" style="width: 100%;"></div>
+              </div>
+
+              <ul class="flex flex-col gap-1.5 mt-1 text-[10px] text-amber-50 font-sans leading-tight">
+                <li class="flex items-center gap-1.5"><span class="text-amber-300 font-black">&#10003;</span><span>Flagship Cover &amp; Keynote</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-amber-300 font-black">&#10003;</span><span>India &amp; UAE Media Reach</span></li>
+                <li class="flex items-center gap-1.5"><span class="text-amber-300 font-black">&#10003;</span><span>Executive Council Seat</span></li>
+              </ul>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-amber-300/25 flex items-center justify-between text-[9.5px] font-mono font-extrabold text-amber-200 relative z-10">
+              <span>Go Flagship</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Animated Gradient REGISTER NOW CTA Button -->
+        <div class="relative z-10 pt-0.5">
+          <a href="https://www.360cc.org/Partners"
+             target="_blank"
+             rel="noopener noreferrer"
+             title="Register Now on 360CC Partners Portal"
+             class="register-cta-btn">
+            <span class="relative z-10">Register Now</span>
+            <span class="cta-arrow relative z-10 text-base leading-none">&nearr;</span>
+          </a>
+        </div>
       </div>
 
     </section>
@@ -1219,6 +1581,64 @@
         document.exitFullscreen().catch(() => {});
       }
     }
+
+    // Animated Partner Tier Currency Switcher & Count-Up Numbers
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function formatTierPrice(value, currency) {
+      const n = Math.round(value);
+      if (currency === 'INR') return '₹' + n.toLocaleString('en-IN');
+      if (currency === 'USD') return '$' + n.toLocaleString('en-US');
+      if (currency === 'AED') return n.toLocaleString('en-US') + ' AED';
+      return '₹' + n.toLocaleString('en-IN');
+    }
+
+    function animatePriceValue(el, target, currency, duration = 900) {
+      if (prefersReducedMotion) {
+        el.textContent = formatTierPrice(target, currency);
+        return;
+      }
+      const startTime = performance.now();
+      el.classList.remove('price-pop');
+      void el.offsetWidth;
+      el.classList.add('price-pop');
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = formatTierPrice(target * eased, currency);
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = formatTierPrice(target, currency);
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function setTierCurrency(mode) {
+      document.querySelectorAll('.currency-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.currency === mode);
+      });
+
+      const primary = mode === 'ALL' ? 'INR' : mode;
+      document.querySelectorAll('.tier-main-price').forEach((el, idx) => {
+        const target = Number(el.dataset[primary.toLowerCase()]);
+        animatePriceValue(el, target, primary, 650 + idx * 140);
+      });
+
+      document.querySelectorAll('.tier-sub-prices').forEach((row) => {
+        row.style.opacity = mode === 'ALL' ? '1' : '0.45';
+      });
+    }
+
+    // Trigger smooth initial count-up when page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tier-main-price').forEach((el, idx) => {
+        const target = Number(el.dataset.inr);
+        animatePriceValue(el, target, 'INR', 950 + idx * 220);
+      });
+    });
   </script>
 
 </body>
