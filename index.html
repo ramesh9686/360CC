@@ -1003,12 +1003,12 @@
             </p>
           </div>
 
-          <!-- Interactive Currency Switcher -->
+          <!-- Interactive Currency Switcher (INR Default) -->
           <div class="inline-flex items-center gap-0.5 bg-black/55 border border-white/15 rounded-full p-1 self-start sm:self-center shrink-0" role="tablist" aria-label="Switch currency display">
-            <button type="button" class="currency-tab active" data-currency="ALL" onclick="setTierCurrency('ALL')">ALL</button>
-            <button type="button" class="currency-tab" data-currency="INR" onclick="setTierCurrency('INR')">INR &#8377;</button>
+            <button type="button" class="currency-tab active" data-currency="INR" onclick="setTierCurrency('INR')">INR &#8377;</button>
             <button type="button" class="currency-tab" data-currency="USD" onclick="setTierCurrency('USD')">USD &#36;</button>
             <button type="button" class="currency-tab" data-currency="AED" onclick="setTierCurrency('AED')">AED</button>
+            <button type="button" class="currency-tab" data-currency="ALL" onclick="setTierCurrency('ALL')">ALL</button>
           </div>
         </div>
 
@@ -1628,12 +1628,15 @@
       });
 
       document.querySelectorAll('.tier-sub-prices').forEach((row) => {
-        row.style.opacity = mode === 'ALL' ? '1' : '0.45';
+        row.style.opacity = (mode === 'ALL' || mode === 'INR') ? '1' : '0.55';
       });
     }
 
-    // Trigger smooth initial count-up when page loads
+    // Trigger smooth initial count-up when page loads (INR ₹ default)
     window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.currency-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.currency === 'INR');
+      });
       document.querySelectorAll('.tier-main-price').forEach((el, idx) => {
         const target = Number(el.dataset.inr);
         animatePriceValue(el, target, 'INR', 950 + idx * 220);
