@@ -10,7 +10,7 @@
   <!-- Open Graph & Social Cards -->
   <meta property="og:title" content="Limitless Luminaries | 360CC — Unleash the Power of Human Potential">
   <meta property="og:description" content="360CC Mandram &amp; Impact • Digital E-Books, Video Podcasts &amp; Strategic Partners. www.360cc.org">
-  <meta property="og:image" content="assets/magazine-cover.png">
+  <meta property="og:image" content="assets/limitless-luminaries-issue04.png">
   <meta property="og:url" content="https://www.360cc.org">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -204,6 +204,215 @@
     .modal-animate {
       animation: modalIn 0.18s ease-out;
     }
+
+    /* Highlighted Featured Cover Link (Limitless Luminaries Issue 04) */
+    @keyframes featuredGlow {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(245, 184, 65, 0.35), 0 0 28px rgba(255, 92, 40, 0.2);
+        border-color: rgba(245, 184, 65, 0.85);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(245, 184, 65, 0.65), 0 0 38px rgba(255, 92, 40, 0.38);
+        border-color: rgba(255, 92, 40, 0.95);
+      }
+    }
+
+    .featured-cover-link {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d1016;
+      border: 2px solid rgba(245, 184, 65, 0.85);
+      animation: featuredGlow 2.8s infinite ease-in-out;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      text-decoration: none;
+    }
+
+    .featured-cover-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .featured-cover-link:hover {
+      transform: translateY(-2px) scale(1.015);
+    }
+
+    .featured-cover-link:hover img {
+      transform: scale(1.045);
+    }
+
+    .featured-cover-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.2) 50%, transparent 72%);
+      transform: translateX(-130%);
+      pointer-events: none;
+      transition: transform 0.65s ease;
+    }
+
+    .featured-cover-link:hover::after {
+      transform: translateX(130%);
+    }
+
+    /* Shiny Animated Buttons for Companion Publications */
+    @keyframes btnShine {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      38%, 100% { transform: translateX(260%) skewX(-18deg); }
+    }
+
+    .shiny-cover-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255, 92, 40, 0.2) 0%, rgba(24, 28, 36, 0.96) 52%, rgba(245, 184, 65, 0.22) 100%);
+      border: 1px solid rgba(255, 146, 84, 0.65);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .shiny-cover-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.26) 50%,
+        transparent 100%
+      );
+      transform: translateX(-140%) skewX(-18deg);
+      animation: btnShine 3.6s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .shiny-cover-btn.shiny-btn-alt {
+      background: linear-gradient(135deg, rgba(245, 184, 65, 0.22) 0%, rgba(24, 28, 36, 0.96) 52%, rgba(0, 240, 255, 0.16) 100%);
+      border-color: rgba(245, 184, 65, 0.65);
+    }
+
+    .shiny-cover-btn.shiny-btn-alt::before {
+      animation-delay: 1.4s;
+    }
+
+    .shiny-cover-btn.shiny-btn-cyan {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(24, 28, 36, 0.96) 52%, rgba(245, 184, 65, 0.16) 100%);
+      border-color: rgba(0, 240, 255, 0.65);
+    }
+
+    .shiny-cover-btn.shiny-btn-cyan::before {
+      animation-delay: 2.2s;
+    }
+
+    .shiny-cover-btn.shiny-btn-cyan:hover {
+      border-color: #00f0ff;
+      box-shadow: 0 8px 20px -4px rgba(0, 240, 255, 0.42), 0 0 14px rgba(0, 240, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .shiny-cover-btn:hover {
+      transform: translateY(-2px);
+      border-color: #f5b841;
+      box-shadow: 0 8px 20px -4px rgba(255, 92, 40, 0.48), 0 0 14px rgba(245, 184, 65, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .shiny-cover-btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .shiny-cover-btn .btn-arrow {
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .shiny-cover-btn:hover .btn-arrow {
+      transform: translateX(3px);
+      color: #f5b841;
+    }
+
+    /* Compact Vertical Shiny Animated Buttons Flanking the Hero Middle Book */
+    .shiny-book-tile-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px 6px;
+      border-radius: 10px;
+      background: linear-gradient(155deg, rgba(255, 92, 40, 0.24) 0%, rgba(18, 22, 30, 0.96) 54%, rgba(245, 184, 65, 0.2) 100%);
+      border: 1px solid rgba(255, 146, 84, 0.65);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .shiny-book-tile-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 100%
+      );
+      transform: translateX(-160%) skewX(-18deg);
+      animation: btnShine 3.4s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .shiny-book-tile-btn.tile-alt {
+      background: linear-gradient(155deg, rgba(245, 184, 65, 0.24) 0%, rgba(18, 22, 30, 0.96) 54%, rgba(0, 240, 255, 0.16) 100%);
+      border-color: rgba(245, 184, 65, 0.65);
+    }
+
+    .shiny-book-tile-btn.tile-alt::before {
+      animation-delay: 1.5s;
+    }
+
+    .shiny-book-tile-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: #f5b841;
+      box-shadow: 0 10px 22px -4px rgba(255, 92, 40, 0.5), 0 0 16px rgba(245, 184, 65, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .shiny-book-tile-btn:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .featured-cover-link,
+      .shiny-cover-btn::before,
+      .shiny-book-tile-btn::before,
+      .animate-star-pulse {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -283,7 +492,7 @@
 
     <!-- ============================================================ -->
     <!-- LEFT SIDE: 360CC MANDRAM & IMPACT (CYAN)                     -->
-    <!-- FLOW: 1. 6 TOPICS -> 2. 16:9 VIDEO -> 3. PHOTOS + STATS      -->
+    <!-- FLOW: 1. 6 TOPICS -> 2. 16:9 VIDEO -> 3. 3 BOOKS -> 4. STATS -->
     <!-- ============================================================ -->
     <section class="bg-ll-card border border-ll-cyan/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-between gap-2">
 
@@ -346,7 +555,71 @@
         </div>
       </div>
 
-      <!-- 3. METRICS & STRATEGIC PARTNERS -->
+      <!-- 3. THREE BOOKS PODIUM BELOW THE VIDEO: SHINY BUTTON | HERO HIGHLIGHTED BOOK | SHINY BUTTON -->
+      <div class="w-full max-w-[460px] mx-auto bg-black/40 border border-white/10 rounded-xl p-2 shrink-0">
+        <div class="flex items-center justify-between px-1 pb-1.5">
+          <span class="text-[8.5px] font-mono uppercase tracking-widest text-amber-300 font-bold">Featured E-Books &amp; Magazines</span>
+          <a href="https://www.360cc.org/Ebook" target="_blank" rel="noopener noreferrer" class="text-[8.5px] font-mono text-ll-cyan hover:underline font-semibold">All E-Books &nearr;</a>
+        </div>
+        <div class="grid grid-cols-[1fr_1.6fr_1fr] gap-2 sm:gap-2.5 items-center py-0.5">
+
+          <!-- Left Button: Minnal Parithi -->
+          <button type="button"
+                  class="shiny-book-tile-btn"
+                  onclick="openShowcaseModal(1)"
+                  title="Minnal Parithi Weekly Magazine — Click to view cover &amp; link">
+            <img src="assets/minnal-cover.jpg"
+                 alt="Minnal Parithi Weekly Global Media Thumbnail"
+                 class="w-11 h-14 sm:w-12 sm:h-16 object-cover object-top rounded border border-white/30 shadow-md relative z-10">
+            <div class="flex flex-col items-center leading-tight relative z-10 min-w-0 w-full">
+              <span class="text-[9.5px] sm:text-[10.5px] font-display font-extrabold text-white truncate w-full">Minnal Parithi</span>
+              <span class="text-[7px] font-mono text-orange-200/90 mt-0.5 uppercase tracking-wider">Weekly Media</span>
+            </div>
+            <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-ll-orange/90 text-white font-mono text-[7.5px] font-extrabold uppercase tracking-wider shadow relative z-10">
+              View &nearr;
+            </span>
+          </button>
+
+          <!-- Middle Book (BIGGER & HIGHLIGHTED): Limitless Luminaries Issue 04 -> Direct Hyperlink -->
+          <a href="https://www.360cc.org/Ebook"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="featured-cover-link group ring-2 ring-amber-400/50"
+             title="Limitless Luminaries - Unleash the Power of Human Potential (Open E-Book Library)">
+            <span class="absolute top-1.5 left-1.5 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-500 text-slate-950 font-mono text-[7px] sm:text-[7.5px] font-black uppercase tracking-wider shadow-lg border border-yellow-100">
+              &#9733; Featured &bull; Issue 04
+            </span>
+            <img src="assets/limitless-luminaries-issue04.png" alt="Limitless Luminaries — A Force for Good featuring Suba Umathevan" loading="eager">
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-2 pt-5 pb-1.5 flex items-center justify-between gap-1">
+              <div class="flex flex-col leading-tight min-w-0">
+                <span class="text-[8.5px] sm:text-[9px] font-display font-extrabold text-amber-300 truncate">Limitless Luminaries</span>
+                <span class="text-[6.5px] sm:text-[7px] font-mono text-slate-200 truncate">Suba Umathevan</span>
+              </div>
+              <span class="text-[7px] font-mono font-black text-slate-950 bg-gradient-to-r from-amber-300 to-orange-400 px-1.5 py-0.5 rounded shrink-0 shadow group-hover:from-yellow-200 group-hover:to-amber-400 transition-colors">Open &nearr;</span>
+            </div>
+          </a>
+
+          <!-- Right Button: Feathers Anthology -->
+          <button type="button"
+                  class="shiny-book-tile-btn tile-alt"
+                  onclick="openShowcaseModal(2)"
+                  title="Feathers Community Anthology — Click to view cover &amp; flipbook">
+            <img src="assets/feathers-cover.jpg"
+                 alt="Feathers Women's Creative Connect Thumbnail"
+                 class="w-11 h-14 sm:w-12 sm:h-16 object-cover object-top rounded border border-white/30 shadow-md relative z-10">
+            <div class="flex flex-col items-center leading-tight relative z-10 min-w-0 w-full">
+              <span class="text-[9.5px] sm:text-[10.5px] font-display font-extrabold text-white truncate w-full">Feathers</span>
+              <span class="text-[7px] font-mono text-amber-200/90 mt-0.5 uppercase tracking-wider">WBC Anthology</span>
+            </div>
+            <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-mono text-[7.5px] font-extrabold uppercase tracking-wider shadow relative z-10">
+              View &nearr;
+            </span>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- 4. METRICS & STRATEGIC PARTNERS -->
       <div class="bg-black/40 border border-white/10 rounded-lg p-1.5 flex flex-col gap-1.5 shrink-0">
 
         <!-- Compact Verified 360CC Impact Stats Row -->
@@ -393,7 +666,7 @@
 
     <!-- ============================================================ -->
     <!-- RIGHT SIDE: VOICES OF VISION & MEDIA (ORANGE)                -->
-    <!-- FLOW: 1. 6 TOPICS -> 2. 3:4 MAG COVERS                       -->
+    <!-- FLOW: 1. 6 TOPICS -> 2. E-BOOK + TIERS + COMPANION BUTTONS   -->
     <!-- ============================================================ -->
     <section class="bg-ll-card border border-ll-orange/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-between gap-2">
 
@@ -405,7 +678,7 @@
             Voices of Vision &amp; Media
           </h2>
         </div>
-        <a href="https://online.fliphtml5.com/gxbxm/mqpl/#p=1" target="_blank" rel="noopener noreferrer" class="text-[9.5px] font-mono text-ll-orange hover:underline font-semibold hidden sm:inline">Read E-Book &nearr;</a>
+        <a href="https://www.360cc.org/Ebook" target="_blank" rel="noopener noreferrer" class="text-[9.5px] font-mono text-ll-orange hover:underline font-semibold hidden sm:inline">Read E-Book &nearr;</a>
       </div>
 
       <!-- 1. FIRST: 6 PODCASTS, E-BOOKS & MEDIA TOPICS (CLICKABLE FOR DETAILS) -->
@@ -436,19 +709,104 @@
         </button>
       </div>
 
-      <!-- 2. FULL PORTRAIT MAGAZINE COVERS (3:4 - CLEAN, NO CAPTIONS) -->
-      <div class="bg-black/40 border border-white/10 rounded-lg p-1.5 shrink-0">
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" class="full-image-card full-image-card-orange border border-white/20 p-1" onclick="openShowcaseModal(0)" title="Minnal Parithi Weekly Magazine — Click to expand">
-            <img src="assets/minnal-cover.jpg" alt="Minnal Parithi Weekly Global Media Cover" loading="lazy">
-          </button>
-          <button type="button" class="full-image-card full-image-card-orange border border-white/20 p-1" onclick="openShowcaseModal(1)" title="Limitless Luminaries Magazine — Click to expand">
-            <img src="assets/magazine-cover.png" alt="Limitless Luminaries — The Power of Perspective Cover" loading="lazy">
-          </button>
-          <button type="button" class="full-image-card full-image-card-orange border border-white/20 p-1" onclick="openShowcaseModal(2)" title="Feathers Community Anthology — Click to expand">
-            <img src="assets/feathers-cover.jpg" alt="Feathers Women's Creative Connect Anthology Cover" loading="lazy">
-          </button>
+      <!-- 2. LIMITLESS LUMINARIES HIGHLIGHT + PARTNER & SPONSORSHIP TIERS -->
+      <div class="bg-black/40 border border-white/10 rounded-lg p-3 flex flex-col justify-center gap-3 flex-1">
+
+        <!-- Highlight Title Card Linking to 360cc.org/Ebook -->
+        <div class="rounded-lg bg-gradient-to-br from-amber-500/15 via-ll-orange/10 to-black/40 border border-amber-400/45 p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-1">
+            <span class="inline-flex items-center gap-1.5 text-[9px] font-mono font-extrabold uppercase tracking-widest text-amber-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              Latest E-Book Edition &bull; Issue 04
+            </span>
+            <span class="text-[8.5px] font-mono text-slate-300 bg-white/10 px-1.5 py-0.5 rounded">Nov–Dec 2026</span>
+          </div>
+          <a href="https://www.360cc.org/Ebook"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="text-sm sm:text-[15px] font-display font-extrabold leading-snug text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-orange-300 hover:underline decoration-amber-300/80">
+            Limitless Luminaries - Unleash the Power of Human Potential &nearr;
+          </a>
+          <p class="text-[11px] text-slate-300 leading-relaxed font-sans">
+            <strong class="text-white">A Force for Good</strong> — Suba Umathevan (Founder of Suba Advisory). Explore all three featured books below the video on the left, or open the official hubs directly here.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <a href="https://www.360cc.org/Ebook"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-mono text-[10px] font-extrabold shadow-sm transition-all">
+              <span>Open E-Book Hub</span>
+              <span>&nearr;</span>
+            </a>
+            <a href="https://online.fliphtml5.com/gxbxm/hkuv/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-slate-100 font-mono text-[10px] font-bold transition-all">
+              <span>Read Flipbook</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
         </div>
+
+        <!-- PARTNERSHIP & SPONSORSHIP TIERS CARD (https://www.360cc.org/Partners) -->
+        <div class="rounded-lg bg-gradient-to-br from-ll-cyan/12 via-slate-900/90 to-amber-500/12 border border-ll-cyan/45 p-3 flex flex-col gap-2.5 shadow-md">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[9px] font-mono font-extrabold uppercase tracking-widest text-ll-cyan">
+              <span class="w-1.5 h-1.5 rounded-full bg-ll-cyan animate-pulse"></span>
+              Partner &amp; Sponsorship Tiers
+            </span>
+            <span class="text-[8px] font-mono font-bold text-amber-300 bg-amber-400/15 border border-amber-400/35 px-1.5 py-0.5 rounded uppercase">Per Year</span>
+          </div>
+
+          <!-- 3 TIER CARDS: INR + USD + AED -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono">
+            <!-- Tier 1: Partner Link -->
+            <div class="bg-black/45 border border-white/15 hover:border-ll-cyan/60 rounded-lg p-2 flex flex-col justify-between transition-colors">
+              <div class="text-[8.5px] font-bold uppercase tracking-wider text-ll-cyan leading-tight">Partner Link</div>
+              <div class="text-sm font-extrabold text-white mt-1 leading-none">&#8377;3,600<span class="text-[8.5px] font-semibold text-slate-400">/yr</span></div>
+              <div class="mt-1.5 pt-1 border-t border-white/10 flex flex-col gap-0.5 text-[8.5px] text-slate-300 leading-tight">
+                <span>&#8776; <strong class="text-emerald-300">&#36;39</strong> USD</span>
+                <span>&#8776; <strong class="text-amber-300">143</strong> AED</span>
+              </div>
+            </div>
+
+            <!-- Tier 2: Helmsman Sponsor -->
+            <div class="bg-black/45 border border-ll-orange/45 hover:border-ll-orange/80 rounded-lg p-2 flex flex-col justify-between transition-colors">
+              <div class="text-[8.5px] font-bold uppercase tracking-wider text-orange-300 leading-tight">Helmsman Sponsor</div>
+              <div class="text-sm font-extrabold text-white mt-1 leading-none">&#8377;36,000<span class="text-[8.5px] font-semibold text-slate-400">/yr</span></div>
+              <div class="mt-1.5 pt-1 border-t border-white/10 flex flex-col gap-0.5 text-[8.5px] text-slate-300 leading-tight">
+                <span>&#8776; <strong class="text-emerald-300">&#36;390</strong> USD</span>
+                <span>&#8776; <strong class="text-amber-300">1,427</strong> AED</span>
+              </div>
+            </div>
+
+            <!-- Tier 3: Statesman Sponsor -->
+            <div class="bg-gradient-to-br from-amber-500/20 to-black/55 border border-amber-400/70 hover:border-amber-300 rounded-lg p-2 flex flex-col justify-between shadow-[0_0_12px_rgba(245,184,65,0.18)] transition-colors">
+              <div class="text-[8.5px] font-extrabold uppercase tracking-wider text-amber-300 leading-tight">&#9733; Statesman Sponsor</div>
+              <div class="text-sm font-extrabold text-amber-200 mt-1 leading-none">&#8377;3,60,000<span class="text-[8.5px] font-semibold text-slate-300">/yr</span></div>
+              <div class="mt-1.5 pt-1 border-t border-amber-400/25 flex flex-col gap-0.5 text-[8.5px] text-slate-200 leading-tight">
+                <span>&#8776; <strong class="text-emerald-300">&#36;3,895</strong> USD</span>
+                <span>&#8776; <strong class="text-amber-300">14,269</strong> AED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Register Now CTA Button + Conversion Note -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-0.5">
+            <span class="text-[8px] font-mono text-slate-400 leading-tight">
+              Approx. Dec 2026 rates: 1 USD &#8776; &#8377;92.42 &bull; 1 AED &#8776; &#8377;25.23
+            </span>
+            <a href="https://www.360cc.org/Partners"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Register Now on 360CC Partners Portal"
+               class="shiny-cover-btn shiny-btn-cyan no-underline sm:w-auto justify-center px-4 py-2 shrink-0">
+              <span class="text-[11px] font-mono font-black uppercase tracking-wider text-white relative z-10 whitespace-nowrap">Register Now</span>
+              <span class="btn-arrow text-xs font-mono font-black text-ll-cyan relative z-10">&nearr;</span>
+            </a>
+          </div>
+        </div>
+
       </div>
 
     </section>
@@ -532,7 +890,7 @@
             <span>✉ Email 360CC</span>
           </a>
         </div>
-        <a href="https://online.fliphtml5.com/gxbxm/mqpl/#p=1" target="_blank" rel="noopener noreferrer"
+        <a href="https://online.fliphtml5.com/gxbxm/hkuv/" target="_blank" rel="noopener noreferrer"
            class="w-full py-2 px-3 rounded-lg bg-ll-orange/20 hover:bg-ll-orange/30 text-orange-300 border border-ll-orange/40 flex items-center justify-center gap-2 transition-all">
           <span>📖 Read Digital E-Book Flipbook &nearr;</span>
         </a>
@@ -570,7 +928,7 @@
   </div>
 
   <!-- ==================================================================== -->
-  <!-- HIGH-RES LIGHTBOX MODAL (SHOWS ALL 3 SHOWCASE IMAGES FULL SIZE)      -->
+  <!-- HIGH-RES LIGHTBOX MODAL (SHOWS SHOWCASE COVERS FULL SIZE)            -->
   <!-- ==================================================================== -->
   <div id="showcase-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-3" onclick="closeShowcaseModal()">
     <div class="modal-animate relative max-w-sm sm:max-w-md md:max-w-lg w-full max-h-[92vh] flex flex-col items-center bg-ll-card p-3 rounded-xl border border-white/20 shadow-2xl" onclick="event.stopPropagation()">
@@ -595,14 +953,22 @@
       <a id="showcase-modal-action" href="https://www.360cc.org" target="_blank" rel="noopener noreferrer" class="mt-2 hidden px-3 py-1 rounded-full bg-ll-orange/20 border border-ll-orange/50 text-orange-300 hover:bg-ll-orange/30 font-mono text-[10px] font-bold transition-all"></a>
       <div class="mt-2 flex items-center justify-between w-full text-[9px] font-mono text-slate-400 px-1">
         <span>Click anywhere outside to close &bull; Arrow keys navigate</span>
-        <span id="showcase-modal-counter" class="text-ll-cyan font-bold">1 / 3</span>
+        <span id="showcase-modal-counter" class="text-ll-cyan font-bold">1 / 4</span>
       </div>
     </div>
   </div>
 
   <script>
-    // 3-Item Showcase Gallery (Magazine Covers)
+    // 4-Item Showcase Gallery (Magazine Covers)
     const galleryItems = [
+      {
+        src: 'assets/limitless-luminaries-issue04.png',
+        title: 'Limitless Luminaries — Issue 04 (A Force for Good)',
+        caption: 'Unleash the Power of Human Potential — Featuring Suba Umathevan (Founder of Suba Advisory). November & December 2026.',
+        type: 'orange',
+        actionLabel: 'Open E-Book Library ↗',
+        actionUrl: 'https://www.360cc.org/Ebook'
+      },
       {
         src: 'assets/minnal-cover.jpg',
         title: 'Minnal Parithi — Weekly Global Media',
@@ -612,20 +978,20 @@
         actionUrl: 'https://www.minnalparithi.com/weekly-magazines-blogs/categories/360cc'
       },
       {
-        src: 'assets/magazine-cover.png',
-        title: 'Limitless Luminaries — Voices of Vision',
-        caption: 'The Power of Perspective — Featuring Saumen Chakraborty & Khadeer Peer Shariff. Digital E-Magazine connecting global leaders.',
-        type: 'orange',
-        actionLabel: 'Read Digital Flipbook ↗',
-        actionUrl: 'https://online.fliphtml5.com/gxbxm/mqpl/#p=1'
-      },
-      {
         src: 'assets/feathers-cover.jpg',
         title: "Feathers — Women's Creative Connect",
         caption: '360CC Community Anthology celebrating the power of female leadership, creativity, and global community voices.',
         type: 'orange',
         actionLabel: 'Open WBC Flipbook ↗',
         actionUrl: 'https://online.fliphtml5.com/gxbxm/onhq/'
+      },
+      {
+        src: 'assets/magazine-cover.png',
+        title: 'Limitless Luminaries — Issue 03 (The Power of Perspective)',
+        caption: 'Featuring Saumen Chakraborty & Khadeer Peer Shariff. Digital E-Magazine connecting global leaders.',
+        type: 'orange',
+        actionLabel: 'Read Issue 03 Flipbook ↗',
+        actionUrl: 'https://online.fliphtml5.com/gxbxm/orsk/'
       }
     ];
 
@@ -726,7 +1092,7 @@
         title: 'Interactive Flipbooks',
         body: 'Read-anywhere FlipHTML5 digital editions of Limitless Luminaries, Feathers, and partner brochures with smooth page-flip navigation on any screen.',
         meta: 'Instant web access — no download required.',
-        url: 'https://online.fliphtml5.com/gxbxm/mqpl/#p=1',
+        url: 'https://online.fliphtml5.com/gxbxm/hkuv/',
         label: 'Open Flipbook ↗',
         type: 'orange'
       },
