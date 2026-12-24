@@ -6,7 +6,7 @@ A single-screen interactive presentation dashboard inspired by [avgpresentation.
 
 - **Single-Viewport Expo Layout**: Glassmorphic header with official logo, pulsing `5M+ Views` Global Reach badge, ecosystem portal links, quick contact chips (`IN` / `UAE` / Email), and fullscreen toggle.
 - **Left Panel — `Voices of Vision & Media` (Orange)**:
-  - Compact colorful animated **109+ Countries Served** banner right below the heading with prismatic halo globe
+  - Compact colorful animated **109+ Countries Served** pill badge inline to the right of the heading with prismatic halo globe
   - Embedded 16:9 podcast video: *Voice of Vision 05 — Rizwan Adatia (COGEF Group & Vision Exports)* (`3zR7GXLtcik`)
   - Podium row directly below the video: larger, highlighted hyperlinked *Limitless Luminaries — Issue 04 (Suba Umathevan)* book linking to [360cc.org/Ebook](https://www.360cc.org/Ebook), flanked by shiny animated *Minnal Parithi* and *Feathers* buttons
   - Highlighted **Services (2)** (*Global Media Broadcast, E-Books*) and **Benefits (4)** (*Business Sales & Support, Elite Networking, Trade Conversion, Time to Money*)

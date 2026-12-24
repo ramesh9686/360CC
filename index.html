@@ -712,40 +712,40 @@
 
     .countries-banner-wrap {
       position: relative;
-      padding: 2px;
-      border-radius: 12px;
+      padding: 1.5px;
+      border-radius: 9999px;
       background: linear-gradient(120deg, #00f0ff, #10b981, #f5b841, #f43f5e, #8b5cf6, #00f0ff);
       background-size: 320% 320%;
       animation: auroraShift 7s ease infinite;
-      box-shadow: 0 8px 26px -6px rgba(0, 240, 255, 0.35), 0 0 24px rgba(139, 92, 246, 0.25);
+      box-shadow: 0 4px 16px -4px rgba(0, 240, 255, 0.42), 0 0 14px rgba(139, 92, 246, 0.25);
       cursor: pointer;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .countries-banner-wrap:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px -4px rgba(245, 184, 65, 0.45), 0 0 28px rgba(0, 240, 255, 0.4);
+      transform: translateY(-1px) scale(1.03);
+      box-shadow: 0 8px 20px -4px rgba(245, 184, 65, 0.52), 0 0 18px rgba(0, 240, 255, 0.45);
     }
 
     .countries-banner-inner {
       position: relative;
       overflow: hidden;
-      border-radius: 10px;
+      border-radius: 9999px;
       background: linear-gradient(135deg, rgba(8, 16, 28, 0.96) 0%, rgba(16, 18, 34, 0.95) 50%, rgba(22, 12, 28, 0.96) 100%);
-      padding: 6px 12px;
+      padding: 3px 10px 3px 4px;
     }
 
     .countries-globe-ring {
       position: relative;
-      width: 30px;
-      height: 30px;
+      width: 22px;
+      height: 22px;
       border-radius: 9999px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       background: conic-gradient(from 0deg, #00f0ff, #10b981, #f5b841, #f43f5e, #8b5cf6, #00f0ff);
-      padding: 2px;
+      padding: 1.5px;
       animation: slowSpin 10s linear infinite;
     }
 
@@ -887,50 +887,42 @@
 
     <!-- ============================================================ -->
     <!-- LEFT SIDE: VOICES OF VISION & MEDIA (ORANGE)                 -->
-    <!-- FLOW: 1. 109+ BANNER -> 2. VIDEO -> 3. BOOKS -> 4. SVC & BEN -->
+    <!-- FLOW: 1. VIDEO -> 2. 3 BOOKS -> 3. SERVICES (2) & BENEFITS(4)-->
     <!-- ============================================================ -->
     <section class="bg-ll-card border border-ll-orange/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-between gap-2">
 
-      <!-- Section Title -->
-      <div class="flex items-center justify-between gap-2 pb-1 border-b border-white/10 shrink-0">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-ll-orange"></span>
-          <h2 class="text-sm sm:text-base font-display font-bold text-white tracking-wide uppercase">
+      <!-- Section Title + Inline 109+ Countries Banner (RIGHT of Voices of Vision) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-ll-orange shrink-0"></span>
+          <h2 class="text-sm sm:text-base font-display font-bold text-white tracking-wide uppercase truncate">
             Voices of Vision &amp; Media
           </h2>
         </div>
-        <a href="https://www.360cc.org/Ebook" target="_blank" rel="noopener noreferrer" class="text-[9.5px] font-mono text-ll-orange hover:underline font-semibold hidden sm:inline">Read E-Book &nearr;</a>
-      </div>
 
-      <!-- 1. COLORFUL MINIMAL 109+ COUNTRIES SERVED BANNER (NEAR VOICES OF VISION) -->
-      <div role="button"
-           tabindex="0"
-           onclick="toggleImpactModal()"
-           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleImpactModal();}"
-           class="countries-banner-wrap w-full shrink-0"
-           title="Click to view 360CC Global Impact &amp; Reach">
-        <div class="countries-banner-inner flex items-center justify-center gap-2.5">
-          <div class="pointer-events-none absolute -top-8 left-4 w-28 h-28 rounded-full bg-cyan-400/20 blur-2xl"></div>
-          <div class="pointer-events-none absolute -bottom-8 right-6 w-28 h-28 rounded-full bg-fuchsia-500/20 blur-2xl"></div>
-
-          <div class="countries-globe-ring shadow-md relative z-10">
-            <div class="countries-globe-core">
-              <svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M2 12h20"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
+        <div role="button"
+             tabindex="0"
+             onclick="toggleImpactModal()"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleImpactModal();}"
+             class="countries-banner-wrap shrink-0"
+             title="Click to view 360CC Global Impact &amp; Reach">
+          <div class="countries-banner-inner flex items-center gap-1.5 whitespace-nowrap">
+            <div class="countries-globe-ring relative z-10">
+              <div class="countries-globe-core">
+                <svg class="w-3 h-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M2 12h20"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
             </div>
-          </div>
-
-          <div class="relative z-10 flex items-baseline gap-2 leading-none">
-            <span id="countries-count" class="countries-gradient-num text-lg sm:text-xl font-display font-extrabold tracking-tight leading-none">109+</span>
-            <span class="text-xs sm:text-[13px] font-display font-extrabold uppercase tracking-wider text-white leading-none">Countries Served</span>
+            <span id="countries-count" class="countries-gradient-num text-xs sm:text-[13px] font-display font-extrabold tracking-tight leading-none relative z-10">109+</span>
+            <span class="text-[9.5px] sm:text-[10px] font-mono font-extrabold uppercase tracking-wider text-white leading-none relative z-10">Countries Served</span>
           </div>
         </div>
       </div>
 
-      <!-- 2. 16:9 CINEMA VIDEO -->
+      <!-- 1. 16:9 CINEMA VIDEO -->
       <div class="w-full flex flex-col items-center justify-center shrink-0">
         <div class="video-rectangle-box border border-ll-orange/50">
           <iframe
