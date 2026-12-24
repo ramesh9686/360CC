@@ -5,7 +5,7 @@ A single-screen interactive presentation dashboard inspired by [avgpresentation.
 ## Highlights
 
 - **Single-Viewport Expo Layout**: Glassmorphic header with official logo, pulsing `5M+ Views` Global Reach badge, ecosystem portal links, quick contact chips (`IN` / `UAE` / Email), and fullscreen toggle.
-- **Left Panel — `360CC Mandram & Impact` (Cyan)**:
+- **Left Panel — `360CC Mandram & Services` (Cyan)**:
   - Embedded 16:9 podcast video at the top: *Voice of Vision 05 — Rizwan Adatia (COGEF Group & Vision Exports)* (`3zR7GXLtcik`)
   - Podium row directly below the video: larger, highlighted hyperlinked *Limitless Luminaries — Issue 04 (Suba Umathevan)* book linking to [360cc.org/Ebook](https://www.360cc.org/Ebook), flanked by shiny animated *Minnal Parithi* and *Feathers* buttons
   - 6 restyled clickable accent-rail pillars (*Restoration & Heritage, Education & Skills, City Farming, Medical & Healthcare, Unity Beyond Bias, Members By-Laws*)

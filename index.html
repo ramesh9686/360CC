@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Limitless Luminaries | 360CC — Unleash the Power of Human Potential</title>
   <meta name="description" content="Limitless Luminaries (360CC) — Unleash the Power of Human Potential. Restoration, Education, City Farming, Healthcare, Digital E-Magazines &amp; Video Podcasts.">
-  <link rel="icon" type="image/png" href="assets/ll-logo.png">
+  <link rel="icon" type="image/png" href="./assets/ll-logo.png">
 
   <!-- Open Graph & Social Cards -->
   <meta property="og:title" content="Limitless Luminaries | 360CC — Unleash the Power of Human Potential">
-  <meta property="og:description" content="360CC Mandram &amp; Impact • Digital E-Books, Video Podcasts &amp; Strategic Partners. www.360cc.org">
-  <meta property="og:image" content="assets/limitless-luminaries-issue04.png">
+  <meta property="og:description" content="360CC Mandram &amp; Services • Digital E-Books, Video Podcasts &amp; Strategic Partners. www.360cc.org">
+  <meta property="og:image" content="./assets/limitless-luminaries-issue04.png">
   <meta property="og:url" content="https://www.360cc.org">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -822,7 +822,7 @@
     <!-- LEFT SIDE: LIMITLESS LUMINARIES LOGO + GLOBAL IMPACT STAR BADGE -->
     <div class="flex items-center justify-center md:justify-start gap-2.5 w-full md:w-1/4 shrink-0">
       <a href="https://www.360cc.org" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 group shrink-0" title="Limitless Luminaries Official">
-        <img src="assets/ll-logo.png" alt="Limitless Luminaries 360CC Logo" class="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(245,184,65,0.35)]">
+        <img src="./assets/ll-logo.png" alt="Limitless Luminaries 360CC Logo" loading="eager" decoding="async" class="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform group-hover:scale-105 drop-shadow-[0_2px_8px_rgba(245,184,65,0.35)]">
       </a>
       <!-- GLOBAL IMPACT STAR BADGE -->
       <button type="button" onclick="toggleImpactModal()"
@@ -881,12 +881,12 @@
   </header>
 
   <!-- ==================================================================== -->
-  <!-- MAIN VIEWPORT: 360CC MANDRAM & IMPACT (LEFT) | MEDIA & E-BOOKS (RIGHT)-->
+  <!-- MAIN VIEWPORT: 360CC MANDRAM & SERVICES (LEFT) | MEDIA & E-BOOKS (RIGHT)-->
   <!-- ==================================================================== -->
   <main class="grid grid-cols-1 lg:grid-cols-2 lg:items-start gap-2.5 max-w-7xl mx-auto w-full flex-1">
 
     <!-- ============================================================ -->
-    <!-- LEFT SIDE: 360CC MANDRAM & IMPACT (CYAN)                     -->
+    <!-- LEFT SIDE: 360CC MANDRAM & SERVICES (CYAN)                   -->
     <!-- FLOW: 1. VIDEO -> 2. 3 BOOKS -> 3. 6 PILLARS -> 4. STATS     -->
     <!-- ============================================================ -->
     <section class="bg-ll-card border border-ll-cyan/40 rounded-xl p-2.5 sm:p-3 shadow-lg flex flex-col justify-between gap-2.5">
@@ -896,7 +896,7 @@
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-ll-cyan"></span>
           <h2 class="text-sm sm:text-base font-display font-bold text-white tracking-wide uppercase">
-            360CC Mandram &amp; Impact
+            360CC Mandram &amp; Services
           </h2>
         </div>
         <span class="text-[9.5px] font-mono text-ll-cyan/90 font-semibold hidden sm:inline">Est. 2012</span>
@@ -936,8 +936,10 @@
                   class="shiny-book-tile-btn"
                   onclick="openShowcaseModal(1)"
                   title="Minnal Parithi Weekly Magazine — Click to view cover &amp; link">
-            <img src="assets/minnal-cover.jpg"
+            <img src="./assets/minnal-cover.jpg"
                  alt="Minnal Parithi Weekly Global Media Thumbnail"
+                 loading="eager"
+                 decoding="async"
                  class="w-11 h-14 sm:w-12 sm:h-16 object-cover object-top rounded border border-white/30 shadow-md relative z-10">
             <div class="flex flex-col items-center leading-tight relative z-10 min-w-0 w-full">
               <span class="text-[9.5px] sm:text-[10.5px] font-display font-extrabold text-white truncate w-full">Minnal Parithi</span>
@@ -958,7 +960,7 @@
                rel="noopener noreferrer"
                class="featured-cover-link group ring-2 ring-amber-400/50"
                title="Limitless Luminaries - Unleash the Power of Human Potential (Open E-Book Library)">
-              <img src="assets/limitless-luminaries-issue04.png" alt="Limitless Luminaries — A Force for Good featuring Suba Umathevan" loading="eager">
+              <img src="./assets/limitless-luminaries-issue04.png" alt="Limitless Luminaries — A Force for Good featuring Suba Umathevan" loading="eager" decoding="async">
             </a>
             <a href="https://www.360cc.org/Ebook"
                target="_blank"
@@ -974,8 +976,10 @@
                   class="shiny-book-tile-btn tile-alt"
                   onclick="openShowcaseModal(2)"
                   title="Feathers Community Anthology — Click to view cover &amp; flipbook">
-            <img src="assets/feathers-cover.jpg"
+            <img src="./assets/feathers-cover.jpg"
                  alt="Feathers Women's Creative Connect Thumbnail"
+                 loading="eager"
+                 decoding="async"
                  class="w-11 h-14 sm:w-12 sm:h-16 object-cover object-top rounded border border-white/30 shadow-md relative z-10">
             <div class="flex flex-col items-center leading-tight relative z-10 min-w-0 w-full">
               <span class="text-[9.5px] sm:text-[10.5px] font-display font-extrabold text-white truncate w-full">Feathers</span>
@@ -1427,7 +1431,7 @@
       <!-- Image Display with Prev/Next Controls -->
       <div class="relative w-full flex items-center justify-center my-1">
         <button type="button" onclick="prevShowcaseItem()" class="absolute left-1 z-10 bg-black/70 hover:bg-black/90 text-white rounded-full p-2.5 text-sm border border-white/20 cursor-pointer shadow-lg" aria-label="Previous image">&larr;</button>
-        <img id="showcase-modal-img" src="" alt="High-Res Preview" class="w-auto max-h-[62vh] rounded-lg shadow-2xl border border-white/20 object-contain">
+        <img id="showcase-modal-img" alt="High-Res Preview" class="w-auto max-h-[62vh] rounded-lg shadow-2xl border border-white/20 object-contain">
         <button type="button" onclick="nextShowcaseItem()" class="absolute right-1 z-10 bg-black/70 hover:bg-black/90 text-white rounded-full p-2.5 text-sm border border-white/20 cursor-pointer shadow-lg" aria-label="Next image">&rarr;</button>
       </div>
 
@@ -1445,7 +1449,7 @@
     // 4-Item Showcase Gallery (Magazine Covers)
     const galleryItems = [
       {
-        src: 'assets/limitless-luminaries-issue04.png',
+        src: './assets/limitless-luminaries-issue04.png',
         title: 'Limitless Luminaries — Issue 04 (A Force for Good)',
         caption: 'Unleash the Power of Human Potential — Featuring Suba Umathevan (Founder of Suba Advisory). November & December 2026.',
         type: 'orange',
@@ -1453,7 +1457,7 @@
         actionUrl: 'https://www.360cc.org/Ebook'
       },
       {
-        src: 'assets/minnal-cover.jpg',
+        src: './assets/minnal-cover.jpg',
         title: 'Minnal Parithi — Weekly Global Media',
         caption: "South India's Global Media weekly magazine & worldwide broadcast powering community voices and 360CC stories.",
         type: 'orange',
@@ -1461,7 +1465,7 @@
         actionUrl: 'https://www.minnalparithi.com/weekly-magazines-blogs/categories/360cc'
       },
       {
-        src: 'assets/feathers-cover.jpg',
+        src: './assets/feathers-cover.jpg',
         title: "Feathers — Women's Creative Connect",
         caption: '360CC Community Anthology celebrating the power of female leadership, creativity, and global community voices.',
         type: 'orange',
@@ -1469,7 +1473,7 @@
         actionUrl: 'https://online.fliphtml5.com/gxbxm/onhq/'
       },
       {
-        src: 'assets/magazine-cover.png',
+        src: './assets/magazine-cover.png',
         title: 'Limitless Luminaries — Issue 03 (The Power of Perspective)',
         caption: 'Featuring Saumen Chakraborty & Khadeer Peer Shariff. Digital E-Magazine connecting global leaders.',
         type: 'orange',
