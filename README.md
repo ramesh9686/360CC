@@ -8,7 +8,7 @@ A single-screen interactive presentation dashboard inspired by [avgpresentation.
 - **Left Panel — `Voices of Vision & Media` (Orange)**:
   - Embedded 16:9 podcast video at the top: *Voice of Vision 05 — Rizwan Adatia (COGEF Group & Vision Exports)* (`3zR7GXLtcik`)
   - Podium row directly below the video: larger, highlighted hyperlinked *Limitless Luminaries — Issue 04 (Suba Umathevan)* book linking to [360cc.org/Ebook](https://www.360cc.org/Ebook), flanked by shiny animated *Minnal Parithi* and *Feathers* buttons
-  - 6 restyled clickable podcast & e-book topics (*Video Podcasts, Digital E-Books, Global Media Podcasts, Voice of Vision Series, Interactive Flipbooks, Leader Profiles & Stories*)
+  - Highlighted **Services (2)** (*Global Media Broadcast, E-Books*) and **Benefits (4)** (*Business Sales & Support, Elite Networking, Trade Conversion, Time to Money*)
 - **Right Panel — `360CC Mandram & Services` (Cyan)**:
   - Compact colorful animated **109+ Countries Served** badge at the top with prismatic halo globe
   - 6 restyled clickable accent-rail pillars (*Restoration & Heritage, Education & Skills, City Farming, Medical & Healthcare, Unity Beyond Bias, Members By-Laws*)
