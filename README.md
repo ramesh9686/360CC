@@ -10,6 +10,7 @@ A single-screen interactive presentation dashboard inspired by [avgpresentation.
   - Podium row directly below the video: larger, highlighted hyperlinked *Limitless Luminaries — Issue 04 (Suba Umathevan)* book linking to [360cc.org/Ebook](https://www.360cc.org/Ebook), flanked by shiny animated *Minnal Parithi* and *Feathers* buttons
   - 6 restyled clickable accent-rail pillars (*Restoration & Heritage, Education & Skills, City Farming, Medical & Healthcare, Unity Beyond Bias, Members By-Laws*)
 - **Right Panel — `Voices of Vision & Media` (Orange)**:
+  - Compact colorful animated **107+ Countries Served** badge at the top with prismatic halo globe
   - 6 clickable podcast & e-book topics (*Video Podcasts, Digital E-Books, Global Media Podcasts, Voice of Vision Series, Interactive Flipbooks, Leader Profiles & Stories*)
   - Animated **Partner & Sponsorship Tiers** showcase (*Partner Link*, *Helmsman Sponsor*, *Statesman Sponsor*) with live INR/USD/AED currency switcher, count-up price animations, staggered card spotlight, and animated **Register Now ↗** CTA linking to [360cc.org/Partners](https://www.360cc.org/Partners)
 - **Interactive Modals**:
